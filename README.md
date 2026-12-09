@@ -283,7 +283,7 @@ Não faça commit ou push sem revisar o build e as mudanças locais.
 
 ## V3-A e restauração da v2
 
-A versão de produção seleciona `illustrationVariant = "editorial"`. A alternativa geométrica continua disponível com `--environment v3-b`; não há alternador público. Conteúdo, URLs, feeds, CMS, configuração das integrações e estado social foram preservados.
+A versão de produção seleciona `illustrationVariant = "personal-eyes-v5"`. A alternativa geométrica continua disponível com `--environment v3-b`; não há alternador público. Conteúdo, URLs, feeds, CMS, configuração das integrações e estado social foram preservados.
 
 Pontos de restauração desta publicação:
 
@@ -297,6 +297,7 @@ Para voltar à v2 sem apagar o histórico, em um checkout limpo e autenticado:
 git fetch origin --tags
 git switch main
 git pull --ff-only
+git revert --no-edit site-v3-portrait-20261208
 git revert --no-edit site-v3-a-20261208
 git push origin main
 ```
@@ -311,3 +312,5 @@ hugo server --environment v3-b --port 1316
 ```
 
 Os prompts e os arquivos das duas ilustrações estão em `design/v3-image-prompts.json` e `assets/img/profile-v3-*`. As variantes escuras são apresentadas por CSS, preservando os arquivos originais e sua transparência.
+
+A ilustração revisada está no commit marcado `site-v3-portrait-20261208`. Para restaurar somente a ilustração anterior, execute `git revert --no-edit site-v3-portrait-20261208` e publique normalmente. O arquivo editorial original permanece em `assets/img/profile-v3-editorial.*`.
