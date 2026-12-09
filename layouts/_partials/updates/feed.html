@@ -43,6 +43,7 @@
         {{ else }}
           <a class="u-url" href="{{ .Permalink }}" hidden></a>
         {{ end }}
+        <div class="updates-feed__body">
         {{ if not $isMicro }}
           <h2 class="p-name"><a href="{{ $link }}">{{ $displayTitle }}</a></h2>
         {{ else }}
@@ -68,6 +69,7 @@
           {{ else }}
             {{ with .Description }}<p>{{ . }}</p>{{ else }}{{ .Summary | emojify }}{{ end }}
           {{ end }}
+        </div>
         </div>
       </article>
     {{ end }}

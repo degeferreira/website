@@ -280,3 +280,34 @@ Não faça commit ou push sem revisar o build e as mudanças locais.
 - `/newsletter/` é a superfície canônica única da newsletter nesta etapa, sem versão separada por idioma.
 - LinkedIn pode exigir aprovação e permissões específicas do app para publicar em perfil pessoal.
 - Comentários sociais são coletados de respostas públicas; não há comentário privado nem login OAuth dentro do site.
+
+## V3-A e restauração da v2
+
+A versão de produção seleciona `illustrationVariant = "editorial"`. A alternativa geométrica continua disponível com `--environment v3-b`; não há alternador público. Conteúdo, URLs, feeds, CMS, configuração das integrações e estado social foram preservados.
+
+Pontos de restauração desta publicação:
+
+- `site-before-v3-20261208`: fonte originalmente publicada, antes das mudanças visuais locais.
+- `site-v2-20261208` e branch `codex/site-v2-backup-20261208`: v2 aprovada, incluindo ajustes antes disponíveis apenas localmente.
+- `site-v3-a-20261208`: V3-A publicada em um commit separado sobre a v2.
+
+Para voltar à v2 sem apagar o histórico, em um checkout limpo e autenticado:
+
+```bash
+git fetch origin --tags
+git switch main
+git pull --ff-only
+git revert --no-edit site-v3-a-20261208
+git push origin main
+```
+
+O push executa o workflow normal de validação e publicação do GitHub Pages. Em caso de conflito com alterações posteriores, interromper e revisar o conflito; não usar force push nem apagar o estado de publicação social. Os tokens e segredos do GitHub Actions não precisam ser alterados.
+
+Para revisar localmente com Hugo Extended 0.152.2:
+
+```bash
+hugo server --environment v3-a --port 1315
+hugo server --environment v3-b --port 1316
+```
+
+Os prompts e os arquivos das duas ilustrações estão em `design/v3-image-prompts.json` e `assets/img/profile-v3-*`. As variantes escuras são apresentadas por CSS, preservando os arquivos originais e sua transparência.
