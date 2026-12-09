@@ -1,6 +1,6 @@
 # Degê Ferreira — Software, Society & Digital Culture
 
-Psychoanalyst in training, sociologist, and programmer. I write about how digital technologies shape politics, culture, and everyday life.
+Degê Ferreira. Psychoanalyst in training, sociologist, and programmer. I write about how digital technologies shape politics, culture, and everyday life.
 
 Canonical site: https://degeferreira.me/
 Language: en
