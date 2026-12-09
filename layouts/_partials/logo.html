@@ -25,10 +25,13 @@
   {{- end }}
 {{- end }}
 {{- if .Site.Params.header.showTitle | default true }}
-  <a
-    class="decoration-primary-500 hover:underline hover:decoration-2 hover:underline-offset-2"
-    rel="me"
-    href="{{ "" | relLangURL }}"
-    >{{ $name := .Site.Language.Params.Author.name }}{{ if and $name (hasPrefix .Site.Title $name) }}<strong class="header-author-name">{{ $name }}</strong>{{ " " }}{{ strings.TrimPrefix $name .Site.Title | markdownify | emojify }}{{ else }}{{ .Site.Title | markdownify | emojify }}{{ end }}</a
-  >
+  {{- $name := .Site.Language.Params.Author.name | default "Degê Ferreira" }}
+  {{- $descriptor := .Site.Title }}
+  {{- if hasPrefix $descriptor $name }}
+    {{- $descriptor = strings.TrimPrefix $name $descriptor | replaceRE `^[\s—–-]+` "" }}
+  {{- end }}
+  <a class="header-brand" rel="me" href="{{ "" | relLangURL }}" aria-label="{{ .Site.Title }}">
+    <span class="brand-monogram" aria-hidden="true">dgf</span>
+    <span class="header-brand__title" aria-hidden="true">{{ $descriptor }}</span>
+  </a>
 {{- end }}

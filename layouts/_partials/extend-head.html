@@ -1,21 +1,13 @@
-<link rel="icon" href="/favicon.ico?v=sketch-20261018" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=sketch-20261018" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=sketch-20261018" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=sketch-20261018" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=dgf-20261208" />
+<link rel="icon" href="/favicon.ico?v=dgf-20261208" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=dgf-20261208" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=dgf-20261208" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=dgf-20261208" />
 {{ $mobileMenu := resources.Get "js/mobile-menu.js" | resources.Minify | resources.Fingerprint }}
 <script defer src="{{ $mobileMenu.RelPermalink }}" integrity="{{ $mobileMenu.Data.Integrity }}"></script>
 {{ if .IsHome }}
 {{ $newsletterTestBanner := resources.Get "js/newsletter-test-banner.js" | resources.Minify | resources.Fingerprint }}
 <script defer src="{{ $newsletterTestBanner.RelPermalink }}" integrity="{{ $newsletterTestBanner.Data.Integrity }}"></script>
-<style>
-@font-face {
-  font-family: "Cutive Mono";
-  src: url("/fonts/cutive-mono-400.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-</style>
 {{ end }}
 {{- $translations := .AllTranslations -}}
 {{- if gt (len $translations) 1 -}}

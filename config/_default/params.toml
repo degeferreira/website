@@ -9,7 +9,7 @@ colorScheme = "slate"
 defaultAppearance = "light" # valid options: light or dark
 autoSwitchAppearance = true
 
-defaultThemeColor = "#FFFFFF"
+defaultThemeColor = "#F5F0E6"
 
 enableSearch = true
 enableCodeCopy = true
