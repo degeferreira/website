@@ -283,7 +283,7 @@ Não faça commit ou push sem revisar o build e as mudanças locais.
 
 ## V3-A e restauração da v2
 
-A versão de produção seleciona `illustrationVariant = "personal-eyes-v5"`. A alternativa geométrica continua disponível com `--environment v3-b`; não há alternador público. Conteúdo, URLs, feeds, CMS, configuração das integrações e estado social foram preservados.
+A versão de produção seleciona `illustrationVariant = "personal-curious-v6"`. A alternativa geométrica continua disponível com `--environment v3-b`; não há alternador público. Conteúdo, URLs, feeds, CMS, configuração das integrações e estado social foram preservados.
 
 Pontos de restauração desta publicação:
 
