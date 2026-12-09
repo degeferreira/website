@@ -1027,7 +1027,7 @@ body > header nav .header-brand__title { font-size: .875rem; }
 .header-brand:focus-visible { outline-offset: 6px; }
 .newsletter-test-banner { font-size: .875rem; padding-block: .5rem; }
 [data-layout="v3-profile"] .h-card { margin-bottom: 0; }
-picture.profile-illustration { width: 160px; margin-bottom: .5rem; }
+picture.profile-illustration { width: 192px; margin-bottom: .5rem; }
 picture.profile-illustration > img { border-radius: 0; }
 .dark .profile-illustration--v3 { filter: invert(1) hue-rotate(180deg); }
 .home-profile__name {
