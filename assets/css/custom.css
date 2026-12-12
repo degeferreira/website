@@ -532,6 +532,26 @@ body > header nav a[title*="Human Circuits"] {
   text-align: center;
 }
 .name-cycle__measure { visibility: hidden; }
+.name-cycle__display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .22em;
+}
+[data-name-cycle][data-variant="dege"] {
+  font-style: italic;
+  font-synthesis: style;
+}
+.name-cycle__letter { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .name-cycle__letter--enter {
+    animation: name-letter-enter 180ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+@keyframes name-letter-enter {
+  from { opacity: 0; transform: translateY(.08em); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 .home-profile__headline {
   font-size: 19px;

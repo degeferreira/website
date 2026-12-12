@@ -8,8 +8,18 @@ function setup({ reduced = false, hidden = false, present = true } = {}) {
   let now = 0;
   let id = 0;
   const tasks = new Map();
-  const node = { textContent: 'Degê' };
+  const node = {
+    children: [], dataset: { variant: 'dege' },
+    get textContent() { return this.children.map(letter => letter.textContent).join(''); },
+    set textContent(value) { this.children = value ? [{ textContent: value }] : []; },
+    get lastElementChild() { return this.children.at(-1); },
+    append(letter) {
+      this.children.push(letter);
+      letter.remove = () => { this.children.splice(this.children.indexOf(letter), 1); };
+    }
+  };
   const doc = { hidden, querySelector: () => present ? node : null,
+    createElement: () => ({ textContent: '', className: '' }),
     addEventListener: (_, fn) => { doc.change = fn; } };
   const motion = { matches: reduced, addEventListener: (_, fn) => { motion.change = fn; } };
   vm.runInNewContext(source, {
@@ -38,12 +48,14 @@ cycle.tick(4999); assert.equal(cycle.node.textContent, 'Degê');
 cycle.tick(1); assert.equal(cycle.node.textContent, 'Deg');
 cycle.tick(70); assert.equal(cycle.node.textContent, 'De');
 cycle.tick(70); assert.equal(cycle.node.textContent, 'D');
+assert.equal(cycle.node.dataset.variant, 'douglas');
 cycle.tick(249); assert.equal(cycle.node.textContent, 'D');
 cycle.tick(1); assert.equal(cycle.node.textContent, 'Do');
 cycle.tick(550); assert.equal(cycle.node.textContent, 'Douglas');
 cycle.tick(4999); assert.equal(cycle.node.textContent, 'Douglas');
 cycle.tick(1); assert.equal(cycle.node.textContent, 'Dougla');
 cycle.tick(350); assert.equal(cycle.node.textContent, 'D');
+assert.equal(cycle.node.dataset.variant, 'dege');
 cycle.tick(470); assert.equal(cycle.node.textContent, 'Degê');
 
 const paused = setup();

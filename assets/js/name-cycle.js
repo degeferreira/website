@@ -9,6 +9,22 @@
   let deadline = 0;
   let remaining = 5000;
 
+  // Retain existing letters so only the newly typed character animates.
+  function render(text, entering = false) {
+    const letters = [...text];
+    while (name.children.length > letters.length) name.lastElementChild.remove();
+    for (let i = name.children.length; i < letters.length; i++) {
+      const letter = document.createElement('span');
+      letter.className = 'name-cycle__letter' + (entering ? ' name-cycle__letter--enter' : '');
+      letter.textContent = letters[i];
+      name.append(letter);
+    }
+  }
+
+  // The server-rendered text remains the fallback if JavaScript is unavailable.
+  name.textContent = '';
+  render(names[0]);
+
   function schedule(delay) {
     remaining = delay;
     if (document.hidden || motion.matches) return;
@@ -19,15 +35,16 @@
   function advance() {
     timer = null;
     if (phase === 'erase') {
-      name.textContent = name.textContent.slice(0, -1);
+      render(name.textContent.slice(0, -1));
       if (name.textContent.length === 1) {
+        name.dataset.variant = target === 0 ? 'dege' : 'douglas';
         phase = 'type';
         schedule(250);
       } else {
         schedule(70);
       }
     } else {
-      name.textContent = names[target].slice(0, name.textContent.length + 1);
+      render(names[target].slice(0, name.textContent.length + 1), true);
       if (name.textContent === names[target]) {
         target = 1 - target;
         phase = 'erase';
@@ -53,7 +70,9 @@
   motion.addEventListener('change', () => {
     window.clearTimeout(timer);
     timer = null;
-    name.textContent = names[0];
+    name.textContent = '';
+    name.dataset.variant = 'dege';
+    render(names[0]);
     target = 1;
     phase = 'erase';
     schedule(5000);
