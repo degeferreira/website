@@ -6,6 +6,8 @@
 {{ $mobileMenu := resources.Get "js/mobile-menu.js" | resources.Minify | resources.Fingerprint }}
 <script defer src="{{ $mobileMenu.RelPermalink }}" integrity="{{ $mobileMenu.Data.Integrity }}"></script>
 {{ if .IsHome }}
+{{ $nameCycle := resources.Get "js/name-cycle.js" | resources.Minify | resources.Fingerprint }}
+<script defer src="{{ $nameCycle.RelPermalink }}" integrity="{{ $nameCycle.Data.Integrity }}"></script>
 {{ $newsletterTestBanner := resources.Get "js/newsletter-test-banner.js" | resources.Minify | resources.Fingerprint }}
 <script defer src="{{ $newsletterTestBanner.RelPermalink }}" integrity="{{ $newsletterTestBanner.Data.Integrity }}"></script>
 {{ end }}

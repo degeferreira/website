@@ -523,6 +523,16 @@ body > header nav a[title*="Human Circuits"] {
   font-style: normal;
 }
 
+.name-cycle {
+  display: inline-grid;
+  white-space: nowrap;
+}
+.name-cycle__measure, .name-cycle__display {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+.name-cycle__measure { visibility: hidden; }
+
 .home-profile__headline {
   font-size: 19px;
   line-height: 1.5;

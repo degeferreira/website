@@ -21,7 +21,13 @@
   {{ end }}
   <h1 class="p-name home-profile__name">
     {{ $name := site.Language.Params.Author.name | default site.Title }}
-    {{ if hasPrefix $name "Degê" }}<em>Degê</em>{{ strings.TrimPrefix "Degê" $name }}{{ else }}{{ $name }}{{ end }}
+    {{ if eq $name "Degê Ferreira" }}
+      <span class="sr-only value">{{ $name }}</span>
+      <span class="name-cycle" aria-hidden="true">
+        <span class="name-cycle__measure">Douglas Ferreira</span>
+        <span class="name-cycle__display"><span data-name-cycle>Degê</span> Ferreira</span>
+      </span>
+    {{ else }}{{ $name }}{{ end }}
   </h1>
   <a class="u-url sr-only" href="{{ site.Home.Permalink }}">{{ site.Home.Permalink }}</a>
   {{ with $settings.headline | default site.Language.Params.Author.headline }}
