@@ -1170,7 +1170,10 @@ footer { border-radius: 0; }
 
 .profile-links--footer {
   grid-area: profiles;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-self: end;
+  gap: .125rem;
   font-size: 1rem;
 }
 
@@ -1179,6 +1182,11 @@ footer { border-radius: 0; }
   place-items: center;
   min-width: 1.75rem;
   min-height: 1.75rem;
+}
+
+.profile-links--footer a {
+  min-width: 1.5rem;
+  min-height: 1.5rem;
 }
 
 .profile-links a:hover,
@@ -1259,10 +1267,6 @@ footer:has(> .footer-tags) > .flex {
     grid-template-areas:
       "tags tags"
       "credits profiles";
-  }
-
-  .profile-links--footer {
-    max-width: clamp(6rem, 37vw, 10rem);
   }
 
   footer:has(> .footer-tags) > .footer-tags:not(.footer-tags--populated) {
