@@ -1319,9 +1319,9 @@ footer:has(> .footer-tags) > .flex {
   line-height: 1.4;
 }
 
-.footer-media-kit a:hover,
-.footer-media-kit a:focus-visible {
+.footer-media-kit a {
   text-decoration: underline;
+  text-underline-offset: .15em;
 }
 
 .footer-tags {
