@@ -286,6 +286,33 @@
     },
     "title": "Testando integração do blog com o silverbullet"
   },
+  "content/pt/blog/testando-publicacao-de-ensaio.md": {
+    "comments": [],
+    "permalink": "https://degeferreira.me/pt-br/blog/testando-publicacao-de-ensaio/",
+    "targets": {
+      "bluesky": {
+        "cid": "bafyreihq7tsp6j7cdhmta2u5b4zk463skwqt466kchtm2dfxcsonjtq6c4",
+        "published_at": "2026-12-13T14:02:29Z",
+        "uri": "at://did:plc:lzwaqbkcorbuts46hli7cnid/app.bsky.feed.post/55v2adlv3lafz",
+        "url": "https://bsky.app/profile/douglasferreira.me/post/55v2adlv3lafz"
+      },
+      "mastodon": {
+        "id": "117779369134824568",
+        "published_at": "2026-12-13T14:02:29Z",
+        "url": "https://mastodon.social/@douglasferreira/117779369134824568"
+      },
+      "threads": {
+        "container_id": "17953820139347099",
+        "id": "18431937418152328",
+        "publish_attempted": true,
+        "published_at": "2026-12-13T14:02:48Z",
+        "started_at": "2026-12-13T14:02:33Z",
+        "text_hash": "da6d1cb0048982bc8be3982b7bdbb38366031ebca78bac314296ab92e01eebbe",
+        "url": "https://www.threads.com/@degeferreira.me/post/Dg5DB8GHJFJ"
+      }
+    },
+    "title": "Testando Publicação de ensaio"
+  },
   "content/pt/blog/testando-upload-imagem.md": {
     "comments": [],
     "permalink": "https://degeferreira.me/pt-br/blog/testando-upload-imagem/",
