@@ -1259,8 +1259,27 @@ footer { border-radius: 0; }
 .profile-links--about {
   margin-top: .5rem;
   justify-content: center;
-  gap: .125rem;
+  gap: .125rem 0;
   font-size: 1.2rem;
+}
+
+.profile-links--about > li {
+  flex: 0 0 calc(100% / 9);
+}
+
+.profile-links--about .icon {
+  padding-inline: 0;
+}
+
+.profile-link-mark {
+  display: block;
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+}
+
+.dark .profile-link-mark {
+  filter: brightness(0) invert(.78);
 }
 
 .profile-links a {
@@ -1389,6 +1408,18 @@ footer:has(> .footer-tags) > .flex {
   width: 72px;
   height: 54px;
   object-fit: cover;
+}
+
+.about-media__body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.about-media__title {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .95rem;
+  text-wrap: balance;
 }
 
 .about-media__details {

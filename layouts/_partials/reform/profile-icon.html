@@ -1,0 +1,9 @@
+{{- if eq . "lattes" -}}
+  {{- /* Official platform mark from https://lattes.cnpq.br/assets/webp/lattes_ico.webp. */ -}}
+  {{- with resources.Get "img/lattes-mark.webp" -}}
+    {{- $mark := .Fit "96x96 webp" -}}
+    <img class="profile-link-mark" src="{{ $mark.RelPermalink }}" width="{{ $mark.Width }}" height="{{ $mark.Height }}" alt="" />
+  {{- end -}}
+{{- else -}}
+  {{- partial "icon.html" . -}}
+{{- end -}}

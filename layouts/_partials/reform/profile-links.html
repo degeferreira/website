@@ -11,7 +11,7 @@
       {{ $url := . }}
       {{ if eq $name "email" }}{{ $url = printf "mailto:%s" (strings.TrimPrefix "mailto:" .) }}{{ end }}
       {{ $label := i18n (printf "reform_%s" $name) | default ($name | title) }}
-      <li><a href="{{ $url }}" title="{{ $label }}" aria-label="{{ $label }}"{{ if not (in (slice "rss" "newsletter" "podcast" "email") $name) }} rel="me"{{ end }}>{{ partial "icon.html" $name }}</a></li>
+      <li><a href="{{ $url }}" title="{{ $label }}" aria-label="{{ $label }}"{{ if not (in (slice "rss" "newsletter" "podcast" "email") $name) }} rel="me"{{ end }}>{{ partialCached "reform/profile-icon.html" $name $name }}</a></li>
     {{ end }}
   {{ end }}
 </ul>

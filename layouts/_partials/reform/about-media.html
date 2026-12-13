@@ -16,8 +16,8 @@
         {{ with $page.Params.image | default $page.Params.external_image }}
           <img src="{{ partial "media/image-url.html" (dict "page" $page "image" .) }}" alt="" width="72" height="54" loading="lazy" />
         {{ end }}
-        <div>
-          <a href="{{ $page.Params.external_url | default $page.RelPermalink }}">{{ $page.Title }}</a>
+        <div class="about-media__body">
+          <a class="about-media__title" href="{{ $page.Params.external_url | default $page.RelPermalink }}">{{ $page.Title }}</a>
           <div class="about-media__details">
             {{ with $page.Params.outlet }}<span>{{ . }}</span>{{ end }}
             {{ if gt .date.Year 1 }}<time datetime="{{ .date.Format "2006-01-02" }}">{{ .date | time.Format ":date_medium" }}</time>{{ end }}

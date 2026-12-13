@@ -8,7 +8,7 @@
           {{ $icon := . }}
           {{ with index $profiles $icon }}
             {{ $label := i18n (printf "reform_%s" $icon) }}
-            <li><a href="{{ . }}" title="{{ $label }}" aria-label="{{ $label }}">{{ partial "icon.html" $icon }}</a></li>
+            <li><a href="{{ . }}" title="{{ $label }}" aria-label="{{ $label }}">{{ partialCached "reform/profile-icon.html" $icon $icon }}</a></li>
           {{ end }}
         {{ end }}
       </ul>
