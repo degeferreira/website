@@ -1,0 +1,47 @@
+name: Collect social replies
+
+on:
+  schedule:
+    # 03:17 in São Paulo (UTC−03:00).
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: social-state-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Collect public replies
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+        run: python3 scripts/social_collect_comments.py
+
+      - name: Save and deploy updated replies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/social/syndication.json
+          if git diff --cached --quiet; then
+            echo "No new reply changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update public social replies [skip social]"
+          git pull --rebase origin main
+          git push origin main
+          gh workflow run gh-pages.yml --ref main

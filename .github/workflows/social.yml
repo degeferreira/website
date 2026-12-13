@@ -48,14 +48,6 @@ jobs:
           LINKEDIN_VERSION: ${{ secrets.LINKEDIN_VERSION || '202606' }}
         run: python3 scripts/social_publish.py
 
-      - name: Collect public replies
-        if: always()
-        env:
-          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
-          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
-        run: python3 scripts/social_collect_comments.py
-
       - name: Commit syndication state
         if: always()
         run: |
