@@ -1,0 +1,100 @@
+.site-cms-native-nav-hidden {
+  display: none !important;
+}
+
+.site-cms-nav {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1rem 1rem 1.25rem;
+  overflow-y: auto;
+  color: var(--color-base-content, #292d32);
+  font: inherit;
+}
+
+.site-cms-nav__heading {
+  margin: 0.25rem 0 0.6rem;
+  color: var(--color-base-content, #555b63);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.site-cms-nav__heading--shared {
+  margin-top: 1.25rem;
+}
+
+.site-cms-nav__group {
+  margin: 0.12rem 0;
+}
+
+.site-cms-nav__group summary {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.site-cms-nav__group summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-cms-nav__group summary::before {
+  width: 1.25rem;
+  content: '›';
+  color: currentColor;
+  font-size: 1.1rem;
+  opacity: 0.65;
+  transform: rotate(0);
+  transition: transform 120ms ease;
+}
+
+.site-cms-nav__group[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.site-cms-nav__group summary:hover,
+.site-cms-nav__link:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.site-cms-nav__group summary:focus-visible,
+.site-cms-nav__link:focus-visible {
+  outline: 2px solid var(--color-primary, #6467f2);
+  outline-offset: 2px;
+}
+
+.site-cms-nav__links,
+.site-cms-nav__shared {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0.1rem 0 0.5rem 1.45rem;
+}
+
+.site-cms-nav__link {
+  display: block;
+  padding: 0.42rem 0.55rem;
+  border-radius: 0.3rem;
+  color: inherit;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.site-cms-nav__link[aria-current='page'] {
+  background: color-mix(in srgb, var(--color-primary, #6467f2) 14%, transparent);
+  color: var(--color-primary, #4548d8);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-cms-nav__group summary::before {
+    transition: none;
+  }
+}
