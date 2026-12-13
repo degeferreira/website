@@ -7,6 +7,10 @@ Language: pt-br
 Sitemap: https://degeferreira.me/sitemap.xml
 
 ## Site sections
+### Escritos
+URL: https://degeferreira.me/pt-br/blog/
+Description: Textos longos e ensaios.
+
 ### Microposts
 URL: https://degeferreira.me/pt-br/microposts/
 Description: Notas curtas e atualizações rápidas.
@@ -14,10 +18,6 @@ Description: Notas curtas e atualizações rápidas.
 ### Na mídia
 URL: https://degeferreira.me/pt-br/media/
 Description: Entrevistas, menções e aparições públicas.
-
-### Escritos
-URL: https://degeferreira.me/pt-br/blog/
-Description: Textos longos e ensaios.
 
 ### Kit de mídia
 URL: https://degeferreira.me/pt-br/photos/
