@@ -1505,9 +1505,15 @@ footer:has(> .footer-tags) > .flex {
 
 @media (max-width: 767px) {
   .profile-links--home {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(2rem, 1fr));
-    row-gap: .5rem;
+    flex-wrap: nowrap;
+    gap: clamp(.1rem, 1vw, .35rem);
+    font-size: clamp(1.05rem, 5.5vw, 1.452rem);
+    max-inline-size: 100%;
+  }
+
+  .profile-links--home a {
+    min-inline-size: clamp(1.5rem, 8vw, 2.25rem);
+    min-block-size: 2.25rem;
   }
 }
 
