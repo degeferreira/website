@@ -32,6 +32,33 @@
     },
     "title": "Testing BridgyFed Again"
   },
+  "content/en/blog/testando-publicacao-de-ensaio.md": {
+    "comments": [],
+    "permalink": "https://degeferreira.me/blog/testando-publicacao-de-ensaio/",
+    "targets": {
+      "bluesky": {
+        "cid": "bafyreidcuwsrrkll2gjetnjiyr2ndo3phhcgj62hsltr7djhjxtpifgrzm",
+        "published_at": "2026-12-13T14:17:29Z",
+        "uri": "at://did:plc:lzwaqbkcorbuts46hli7cnid/app.bsky.feed.post/asdfxdji4lkhm",
+        "url": "https://bsky.app/profile/douglasferreira.me/post/asdfxdji4lkhm"
+      },
+      "mastodon": {
+        "id": "117779428129188845",
+        "published_at": "2026-12-13T14:17:29Z",
+        "url": "https://mastodon.social/@douglasferreira/117779428129188845"
+      },
+      "threads": {
+        "container_id": "17953821897347099",
+        "id": "18155050552479180",
+        "publish_attempted": true,
+        "published_at": "2026-12-13T14:17:44Z",
+        "started_at": "2026-12-13T14:17:32Z",
+        "text_hash": "6302e95bce3653964c8a26f77a939fcd6c99de38ea4b2278dce7f2549e692e50",
+        "url": "https://www.threads.com/@degeferreira.me/post/Dg5Ev1im6yX"
+      }
+    },
+    "title": "Testing Essay Publication"
+  },
   "content/en/blog/testando-upload-imagem.md": {
     "comments": [],
     "permalink": "https://degeferreira.me/blog/testando-upload-imagem/",
