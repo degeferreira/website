@@ -1121,7 +1121,7 @@ picture.profile-illustration > img { border-radius: 0; }
 .translation-notice { font-size: .6875rem; margin-top: .5rem; }
 .home-updates { max-width: calc(65ch + 10rem); margin-top: 2rem; }
 .home-updates > ul > li > :is(a[aria-label]:not([rel]), span[aria-current="page"]) {
-  font-size: calc(1em - 1pt);
+  font-size: calc(1em - 2pt);
 }
 
 .home-updates > h2 {
