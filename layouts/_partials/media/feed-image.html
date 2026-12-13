@@ -13,7 +13,7 @@
   {{- end -}}
 {{- end -}}
 {{- if and $resource (in (slice "image/jpeg" "image/png" "image/webp") $resource.MediaType.Type) -}}
-  {{- $thumbnail := $resource.Fit "480x400 webp q75" -}}
+  {{- $thumbnail := $resource.Fit (.size | default "480x400 webp q75") -}}
   {{- $src = $thumbnail.RelPermalink -}}
 {{- end -}}
 {{- return $src -}}

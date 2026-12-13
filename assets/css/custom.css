@@ -1328,16 +1328,28 @@ footer:has(> .footer-tags) > .flex {
   align-self: end;
 }
 
-.footer-media-kit {
+.footer-site-links {
   grid-area: media-kit;
   align-self: start;
   justify-self: start;
   margin: .125rem 0 0;
-  font-size: calc(.75rem - .5pt);
+  font-size: .75rem;
   line-height: 1.4;
 }
 
-.footer-media-kit a {
+.footer-site-links p {
+  margin: 0;
+}
+
+.footer-site-links p + p {
+  margin-top: .2rem;
+}
+
+.footer-site-links .footer-media-kit {
+  font-size: calc(.75rem - .5pt);
+}
+
+.footer-site-links a {
   text-decoration: underline;
   text-underline-offset: .15em;
 }
