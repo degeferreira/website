@@ -1117,6 +1117,7 @@ picture.profile-illustration > img { border-radius: 0; }
   letter-spacing: -.02em;
 }
 .updates-feed__item h2 { font-size: calc(1.5rem - 2pt); line-height: 1.2; margin: 0 0 .6rem; }
+.home-updates .updates-feed__item:not(.updates-feed__item--compact-note) h2 { font-size: calc(1.5rem - 2.5pt); }
 .updates-feed__item:not(.updates-feed__item--compact-note) .e-content.prose { font-size: calc(16px - 1pt); }
 .updates-feed__item--compact-note .e-content.prose { font-size: calc(1.0625rem - 2pt); font-style: italic; line-height: 1.6; }
 .updates-feed__body .e-content.prose > :first-child { margin-top: 0; }
@@ -1150,6 +1151,7 @@ footer { border-radius: 0; }
   }
   .updates-feed__date { margin: 0 0 .5rem; }
   .updates-feed__item h2 { font-size: calc(1.3rem - 2pt); }
+  .home-updates .updates-feed__item:not(.updates-feed__item--compact-note) h2 { font-size: calc(1.3rem - 2.5pt); }
   .author-social-links { row-gap: .5rem; }
   .about-page__layout { gap: 1.5rem; }
 }
