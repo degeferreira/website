@@ -2,7 +2,7 @@
   {{- /* Official platform mark from https://lattes.cnpq.br/assets/webp/lattes_ico.webp. */ -}}
   {{- with resources.Get "img/lattes-mark.webp" -}}
     {{- $mark := .Fit "96x96 webp" -}}
-    <img class="profile-link-mark" src="{{ $mark.RelPermalink }}" width="{{ $mark.Width }}" height="{{ $mark.Height }}" alt="" />
+    <span class="profile-link-mark" style="mask-image: url({{ $mark.RelPermalink }})" aria-hidden="true"></span>
   {{- end -}}
 {{- else -}}
   {{- partial "icon.html" . -}}

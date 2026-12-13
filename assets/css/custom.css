@@ -1275,11 +1275,10 @@ footer { border-radius: 0; }
   display: block;
   width: 1em;
   height: 1em;
-  object-fit: contain;
-}
-
-.dark .profile-link-mark {
-  filter: brightness(0) invert(.78);
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
 }
 
 .profile-links a {
@@ -1418,7 +1417,8 @@ footer:has(> .footer-tags) > .flex {
 .about-media__title {
   display: block;
   font-family: "IBM Plex Mono", monospace;
-  font-size: .95rem;
+  font-size: calc(.95rem + 1pt);
+  font-weight: 700;
   text-wrap: balance;
 }
 
