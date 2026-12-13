@@ -20,7 +20,14 @@
         {{ partialCached "reform/profile-links.html" "about" .Site.Language.Lang "about" }}
       </aside>
       <section class="about-page__content prose mt-0 dark:prose-invert">
-        {{ .Content | emojify }}
+        {{ $bio := .Content }}
+        {{ with .Site.Data.profile_links.lattes }}
+          {{ if or (hasPrefix . "https://") (hasPrefix . "http://") }}
+            {{/* Keep the existing biography's Lattes link synchronized without rewriting its Markdown. */}}
+            {{ $bio = replace $bio `href="http://lattes.cnpq.br/3225817615884745"` (printf `href="%s"` (. | htmlEscape)) | safeHTML }}
+          {{ end }}
+        {{ end }}
+        {{ $bio | emojify }}
       </section>
     </div>
     {{ partial "reform/about-media.html" . }}

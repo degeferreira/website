@@ -2,10 +2,7 @@
   <article class="papers-page">
     <header>
       <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
-      {{ $profiles := .Site.Params.reformlinks }}
-      {{ range .Site.Language.Params.Author.links }}
-        {{ with .orcid }}{{ $profiles = merge $profiles (dict "orcid" .) }}{{ end }}
-      {{ end }}
+      {{ $profiles := .Site.Data.profile_links }}
       <ul class="profile-links research-profiles" aria-label="{{ i18n "reform_research_profiles" }}" role="list">
         {{ range slice "scholar" "orcid" "lattes" }}
           {{ $icon := . }}

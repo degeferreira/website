@@ -1,18 +1,16 @@
-{{ with site.Language.Params.Author.links }}
+{{ with partial "reform/identity-links.html" . }}
   <div class="author-social-links flex flex-wrap">
-    {{ range $links := . }}
-      {{ range $name, $url := $links }}
-        <a
-          class="author-social-link px-1 transition-transform hover:scale-125{{ if eq $name "youtube" }} author-social-link--youtube{{ else }} hover:text-primary-700 dark:hover:text-primary-400{{ end }}"
-          style="will-change:transform;"
-          href="{{ $url | safeURL }}"
-          target="_blank"
-          aria-label="{{ $name | title }}"
-          title="{{ $name | title }}"
-          rel="me noopener noreferrer"
-          >{{ partial "icon.html" $name }}</a
-        >
-      {{ end }}
+    {{ range . }}
+      <a
+        class="author-social-link px-1 transition-transform hover:scale-125{{ if eq .name "youtube" }} author-social-link--youtube{{ else }} hover:text-primary-700 dark:hover:text-primary-400{{ end }}"
+        style="will-change:transform;"
+        href="{{ .url }}"
+        target="_blank"
+        aria-label="{{ .name | title }}"
+        title="{{ .name | title }}"
+        rel="me noopener noreferrer"
+        >{{ partial "icon.html" .name }}</a
+      >
     {{ end }}
     <a
       class="px-1 transition-transform hover:scale-125 hover:text-primary-700 dark:hover:text-primary-400"

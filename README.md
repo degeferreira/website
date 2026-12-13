@@ -93,13 +93,18 @@ O token fica salvo no armazenamento local do navegador. Não coloque tokens, sen
 
 No CMS é possível editar:
 
-- textos seguros da página inicial em inglês e português, incluindo apresentação, bio, título do feed e aviso de tradução;
+- em **Site settings**, o subtítulo do cabeçalho, a apresentação da homepage,
+  a minibiografia do Kit de mídia, o título do feed e o aviso de tradução;
+- em **Links e perfis**, os endereços públicos de redes sociais, perfis acadêmicos,
+  e-mail, Newsletter e Podcast, compartilhados pelos dois idiomas;
+- em **Kit de mídia**, os arquivos originais, dimensões e créditos das fotos;
+- em **Datas originais da imprensa**, as datas exibidas em Na mídia;
 - posts em inglês em `content/en/blog`;
 - posts em português em `content/pt/blog`;
 - microposts em inglês e português;
 - livros em `content/en/books`;
 - fotografias em `content/en/photos`;
-- páginas `About` em inglês e português;
+- páginas Sobre e Pesquisa em inglês e português, incluindo o retrato e as áreas de pesquisa;
 - ferramentas em inglês e português, com URL direta, imagem quadrada e descrição;
 - página pública da newsletter.
 
@@ -317,18 +322,18 @@ A ilustração revisada está no commit marcado `site-v3-portrait-20261208`. Par
 
 ## Links e páginas institucionais
 
-- Em `config/_default/params.toml`, a tabela `[reformLinks]` define os destinos de
-  `newsletter`, `podcast`, `scholar` e `lattes`. Newsletter e Podcast usam
-  os mesmos destinos na faixa fechável e nos ícones da homepage; basta substituir os
-  endereços de demonstração quando houver URLs definitivas.
-- O Sobre reúne as matérias publicadas em `content/en/media/` e
-  `content/pt/media/`. Para exibir a data da publicação original quando ela
-  difere da data do registro, cadastre o slug e a data ISO em
-  `data/media_publication_dates.toml`. Isso preserva a ordenação em Atualizações.
-- O Kit de mídia fica nas URLs existentes de Fotografias. Cadastre originais
-  para download em `data/media_kit.toml`, com endereço, dimensões e, quando
-  disponível, `credit`. As minibiografias usam os campos `bio` bilíngues do CMS.
-- Pesquisa mantém as URLs `/papers/` e `/pt-br/papers/`. O corpo Markdown reúne
-  os artigos científicos. No front matter de cada idioma, a tabela TOML opcional
-  `[research_sections]` aceita Markdown em `projects`, `interests`,
-  `book_chapters`, `conference_work` e `reports`.
+- Em **Links e perfis → Redes sociais, perfis e outros links**, edite os
+  endereços compartilhados em `data/profile_links.yml`. Newsletter e Podcast
+  usam os mesmos destinos na faixa fechável e nos atalhos da homepage e do
+  Sobre. O RSS é gerado pelo Hugo para cada idioma. Os endereços exibidos no
+  site são independentes das credenciais de publicação automática.
+- O Sobre reúne as matérias de `content/en/media/` e `content/pt/media/`.
+  Em **Datas originais da imprensa**, informe o slug e a data `AAAA-MM-DD`
+  para substituir a data exibida em Na mídia sem alterar a ordem de
+  Atualizações. O CMS edita `data/media_publication_dates.toml`.
+- **Kit de mídia** edita `data/media_kit.toml`, com endereço do arquivo original,
+  dimensões e crédito. As minibiografias usam os campos `bio` bilíngues de
+  **Site settings**.
+- Pesquisa mantém as URLs `/papers/` e `/pt-br/papers/`. No CMS, o campo
+  **Artigos científicos** edita o corpo Markdown e **Outras seções de pesquisa**
+  preenche a tabela TOML opcional `[research_sections]` em cada idioma.

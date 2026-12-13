@@ -1,9 +1,10 @@
-{{ if .IsHome }}
+{{ $links := .Site.Data.profile_links }}
+{{ if and .IsHome (or $links.newsletter $links.podcast) }}
 <aside class="newsletter-test-banner print:hidden" aria-label="{{ i18n "reform_banner" }}">
   <p>
-    <a href="{{ .Site.Params.reformlinks.newsletter }}">{{ i18n "reform_newsletter" }}</a>
-    <span aria-hidden="true">·</span>
-    <a href="{{ .Site.Params.reformlinks.podcast }}">{{ i18n "reform_podcast" }}</a>
+    {{ with $links.newsletter }}<a href="{{ . }}">{{ i18n "reform_newsletter" }}</a>{{ end }}
+    {{ if and $links.newsletter $links.podcast }}<span aria-hidden="true">·</span>{{ end }}
+    {{ with $links.podcast }}<a href="{{ . }}">{{ i18n "reform_podcast" }}</a>{{ end }}
   </p>
   <button type="button" class="newsletter-test-banner__close" aria-label="{{ i18n "reform_close_banner" }}" title="{{ i18n "reform_close_banner" }}">{{ partial "icon.html" "xmark" }}</button>
 </aside>

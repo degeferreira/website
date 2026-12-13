@@ -30,7 +30,13 @@
   {{- if hasPrefix $descriptor $name }}
     {{- $descriptor = strings.TrimPrefix $name $descriptor | replaceRE `^[\s—–-]+` "" }}
   {{- end }}
-  <a class="header-brand" rel="me" href="{{ "" | relLangURL }}" aria-label="{{ .Site.Title }}">
+  {{- $settings := index .Site.Data.site_settings .Site.Language.Lang | default dict }}
+  {{- $brandLabel := .Site.Title }}
+  {{- with $settings.tagline }}
+    {{- $descriptor = . }}
+    {{- $brandLabel = printf "%s — %s" $name . }}
+  {{- end }}
+  <a class="header-brand" rel="me" href="{{ "" | relLangURL }}" aria-label="{{ $brandLabel }}">
     <span class="brand-monogram" aria-hidden="true">dgf</span>
     <span class="header-brand__title" aria-hidden="true">{{ $descriptor }}</span>
   </a>

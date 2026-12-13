@@ -2,7 +2,9 @@
 {{ range where .Site.RegularPages "Section" "media" }}
   {{ $date := .Date }}
   {{ $slug := .Slug | default .File.ContentBaseName }}
-  {{ with index site.Data.media_publication_dates $slug }}{{ $date = time.AsTime . }}{{ end }}
+  {{ with index site.Data.media_publication_dates $slug }}
+    {{ with (try (time.AsTime .)).Value }}{{ $date = . }}{{ end }}
+  {{ end }}
   {{ $items = $items | append (dict "page" . "date" $date) }}
 {{ end }}
 <section id="in-the-media" class="about-media">

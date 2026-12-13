@@ -23,13 +23,9 @@
 {{- $author := .Site.Language.Params.Author -}}
 {{- $settings := index .Site.Data.site_settings .Site.Language.Lang | default dict -}}
 {{- $sameAs := slice -}}
-{{- with $author.links -}}
-  {{- range $links := . -}}
-    {{- range $name, $url := $links -}}
-      {{- if and (not (hasPrefix $url "mailto:")) (not (in $url "username")) -}}
-        {{- $sameAs = $sameAs | append $url -}}
-      {{- end -}}
-    {{- end -}}
+{{- range partial "reform/identity-links.html" . -}}
+  {{- if and (ne .name "email") (not (in .url "username")) -}}
+    {{- $sameAs = $sameAs | append .url -}}
   {{- end -}}
 {{- end -}}
 {{- $person := dict "@type" "Person" "@id" (printf "%s#person" .Site.Home.Permalink) "name" ($author.name | default .Site.Title) "url" .Site.Home.Permalink "sameAs" $sameAs -}}
