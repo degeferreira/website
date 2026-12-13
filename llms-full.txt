@@ -1,4 +1,4 @@
-# Degê Ferreira — Software, Society & Digital Culture
+# Degê Ferreira — Software, Politics & Psychoanalysis.
 
 Degê Ferreira. Psychoanalyst in training, sociologist, and programmer. I write about how digital technologies shape politics, culture, and everyday life.
 
@@ -15,7 +15,7 @@ Description: Short notes and quick updates.
 URL: https://degeferreira.me/media/
 Description: Interviews, mentions, and public appearances.
 
-### Photos
+### Media Kit
 URL: https://degeferreira.me/photos/
 Description: A visual notebook of photos and captions.
 

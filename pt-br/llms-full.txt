@@ -1,4 +1,4 @@
-# Degê Ferreira — Software, Sociedade & Cultura Digital
+# Degê Ferreira — Software, política e psicanálise.
 
 Degê Ferreira. Psicanalista em formação, sociólogo e programador. Escrevo sobre como tecnologias digitais moldam a política, a cultura e o cotidiano.
 
@@ -19,7 +19,7 @@ Description: Entrevistas, menções e aparições públicas.
 URL: https://degeferreira.me/pt-br/blog/
 Description: Textos longos e ensaios.
 
-### Fotografias
+### Kit de mídia
 URL: https://degeferreira.me/pt-br/photos/
 Description: Um caderno visual de fotos e legendas.
 
