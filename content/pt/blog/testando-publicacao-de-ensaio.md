@@ -1,7 +1,7 @@
 +++
 title = "Testando Publicação de ensaio"
 date = 2026-12-13T10:57:00.000
-draft = true
+draft = false
 description = "funcionaria assim"
 tags = [ "teste" ]
 categories = []
