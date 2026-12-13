@@ -5,7 +5,10 @@
     <div class="flex flex-row items-center">
       {{ partial "logo.html" . }}
     </div>
-    <div class="mobile-navigation-controls">
+    <div class="header-navigation-controls">
+      {{ if and .IsTranslated hugo.IsMultilingual }}
+        {{ .Scratch.Add "localeCount" 1 }}
+      {{ end }}
       {{ partial "translations.html" . }}
       <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu"
         aria-label="{{ if eq .Language.Lang "pt-br" }}Abrir menu{{ else }}Open menu{{ end }}">
@@ -18,10 +21,10 @@
       <ul id="site-main-menu" class="flex list-none flex-col text-end sm:flex-row">
         {{ if .Site.Menus.main }}
           {{ range .Site.Menus.main }}
-            {{ if and (eq .Params.action "locale") (or (not page.IsTranslated) (not hugo.IsMultilingual)) }}
+            {{ if eq .Params.action "locale" }}
               {{ continue }}
             {{ end }}
-            <li class="group mb-1 sm:mb-0 sm:me-7 sm:last:me-0.5{{ if eq .Params.action "locale" }} desktop-locale-control{{ end }}">
+            <li class="group mb-1 sm:mb-0 sm:me-7 sm:last:me-0.5">
               {{ if eq .Params.action "search" }}
                 {{ $.Scratch.Add "searchCount" 1 }}
                 {{ if $.Site.Params.enableSearch | default false }}
@@ -79,9 +82,6 @@
                     {{ end }}
                   </span>
                 </button>
-              {{ else if eq .Params.action "locale" }}
-                {{ $.Scratch.Add "localeCount" 1 }}
-                {{ partial "translations.html" . }}
               {{ else }}
                 <a
                   href="{{ .URL }}"
