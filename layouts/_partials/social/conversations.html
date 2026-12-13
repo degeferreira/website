@@ -7,16 +7,18 @@
 {{- end -}}
 {{- $targets := $record.targets | default dict -}}
 {{- $comments := $record.comments | default slice -}}
+{{- $pt := eq .Language.Lang "pt-br" -}}
+{{- if or $comments $targets.bluesky.url $targets.mastodon.url $targets.threads.url -}}
 <section class="social-conversations max-w-prose pt-8 print:hidden">
   <hr class="border-dotted border-neutral-300 dark:border-neutral-600" />
-  <h2 class="mt-6 text-2xl font-bold text-neutral-800 dark:text-neutral-200">Conversas</h2>
+  <h2 class="mt-6 text-2xl font-bold text-neutral-800 dark:text-neutral-200">{{ cond $pt "Conversas nas redes" "Social conversations" }}</h2>
   {{ if or $targets.bluesky.url $targets.mastodon.url $targets.threads.url }}
     <div class="social-conversations__actions">
       {{ with $targets.mastodon.url }}
-        <a href="{{ . }}" rel="nofollow noopener noreferrer" target="_blank">Responder no Mastodon</a>
+        <a href="{{ . }}" rel="nofollow noopener noreferrer" target="_blank">{{ cond $pt "Responder no Mastodon" "Reply on Mastodon" }}</a>
       {{ end }}
       {{ with $targets.bluesky.url }}
-        <a href="{{ . }}" rel="nofollow noopener noreferrer" target="_blank">Responder no Bluesky</a>
+        <a href="{{ . }}" rel="nofollow noopener noreferrer" target="_blank">{{ cond $pt "Responder no Bluesky" "Reply on Bluesky" }}</a>
       {{ end }}
       {{ with $targets.threads.url }}
         <a href="{{ . }}" rel="nofollow noopener noreferrer" target="_blank">{{ if eq $page.Language.Lang "pt-br" }}Responder no Threads{{ else }}Reply on Threads{{ end }}</a>
@@ -27,7 +29,8 @@
     <div class="social-conversations__items">
       {{ range $comments }}
         <article class="social-conversations__item">
-          <a class="social-conversations__author" href="{{ .url }}" rel="nofollow ugc noopener noreferrer" target="_blank">{{ .author | default "Someone" }}</a>
+          <a class="social-conversations__author" href="{{ .url }}" rel="nofollow ugc noopener noreferrer" target="_blank">{{ .author | default (cond $pt "Visitante" "Visitor") }}</a>
+          <small>· {{ index (dict "mastodon" "Mastodon" "bluesky" "Bluesky" "threads" "Threads") .source | default .source }}</small>
           {{ with .published }}
             <time class="social-conversations__date" datetime="{{ . }}">{{ . }}</time>
           {{ end }}
@@ -43,3 +46,4 @@
     </p>
   {{ end }}
 </section>
+{{- end -}}

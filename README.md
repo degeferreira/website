@@ -161,7 +161,7 @@ O script `scripts/social_publish.py` publica apenas posts públicos com algum `s
 
 Microposts são enviados como texto direto. Blogposts são enviados como texto + URL canônica. Se um micropost público passar de 300 caracteres, a validação falha.
 
-O script `scripts/social_collect_comments.py` coleta respostas públicas de Mastodon e Bluesky dos posts já sindicados e grava essas respostas no mesmo estado JSON. O site renderiza essas conversas abaixo de cada post, junto com Webmentions. Não há login embutido no site nesta etapa.
+O workflow **Collect social replies** coleta respostas públicas de Mastodon, Bluesky e Threads diariamente às 03h17 de São Paulo e publica o site quando há mudanças. Pode também ser executado manualmente pelo GitHub Actions.
 
 Para testar sem postar:
 
@@ -284,7 +284,11 @@ Não faça commit ou push sem revisar o build e as mudanças locais.
 - Webmentions são carregadas no navegador; uma versão futura pode baixá-las durante o build e renderizar HTML estático.
 - `/newsletter/` é a superfície canônica única da newsletter nesta etapa, sem versão separada por idioma.
 - LinkedIn pode exigir aprovação e permissões específicas do app para publicar em perfil pessoal.
-- Comentários sociais são coletados de respostas públicas; não há comentário privado nem login OAuth dentro do site.
+## Moderação dos comentários
+
+Os comentários enviados pelo GitHub Discussions são públicos lá. Os enviados pelo Formspree chegam à caixa de entrada do formulário. Para exibir qualquer comentário direto no site, copie a referência do texto (por exemplo, `blog/meu-texto`), o nome público e o comentário para **Comentários → Comentários aprovados** no CMS. Ao salvar, o GitHub Pages publica o comentário nas duas versões do texto.
+
+Para ativar o envio sem conta, crie um formulário Formspree, configure o destinatário e coloque seu identificador público em **Comentários → Canais de envio**. Para mudar a categoria usada pelo GitHub, configure no mesmo painel o slug de uma categoria do tipo aberta a discussões.
 
 ## V3-A e restauração da v2
 

@@ -27,12 +27,12 @@ def get_json(url: str, headers: dict[str, str] | None = None) -> dict[str, Any]:
         return json.loads(response.read().decode("utf-8"))
 
 
-def safe_collect(label: str, callback: Any) -> list[dict[str, str]]:
+def safe_collect(label: str, callback: Any, previous: list[dict[str, str]]) -> list[dict[str, str]]:
     try:
         return callback()
     except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
         print(f"Skipping {label} replies: {exc}")
-        return []
+        return previous
 
 
 def html_to_text(html: str) -> str:
@@ -44,7 +44,7 @@ def mastodon_replies(target: dict[str, str]) -> list[dict[str, str]]:
     token = os.environ.get("MASTODON_ACCESS_TOKEN", "").strip()
     status_id = target.get("id")
     if not instance or not token or not status_id:
-        return []
+        raise urllib.error.URLError("Mastodon configuration or post ID missing")
     data = get_json(f"{instance}/api/v1/statuses/{status_id}/context", {"Authorization": f"Bearer {token}"})
     replies: list[dict[str, str]] = []
     for item in data.get("descendants", []):
@@ -62,9 +62,15 @@ def mastodon_replies(target: dict[str, str]) -> list[dict[str, str]]:
 
 
 def bluesky_replies(target: dict[str, str]) -> list[dict[str, str]]:
-    uri = target.get("uri")
-    if not uri:
-        return []
+    uri = target.get("uri", "").strip()
+    if not uri.startswith("at://"):
+        url = urllib.parse.urlsplit(target.get("url", ""))
+        match = re.fullmatch(r"/profile/([^/]+)/post/([^/]+)/?", url.path)
+        if url.scheme == "https" and url.hostname == "bsky.app" and match:
+            actor, record_key = match.groups()
+            uri = f"at://{actor}/app.bsky.feed.post/{record_key}"
+    if not uri.startswith("at://"):
+        raise urllib.error.URLError("Bluesky post AT URI missing or invalid")
     params = urllib.parse.urlencode({"uri": uri, "depth": "2"})
     data = get_json(f"https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?{params}")
     replies: list[dict[str, str]] = []
@@ -122,16 +128,14 @@ def main() -> None:
     for key, record in state.items():
         targets = record.get("targets") or {}
         comments: list[dict[str, str]] = []
-        if targets.get("mastodon"):
-            comments.extend(safe_collect(f"{key} mastodon", lambda: mastodon_replies(targets["mastodon"])))
-        if targets.get("bluesky"):
-            comments.extend(safe_collect(f"{key} bluesky", lambda: bluesky_replies(targets["bluesky"])))
-        if targets.get("threads"):
-            try:
-                comments.extend(threads_replies(targets["threads"]))
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
-                print(f"Skipping {key} Threads replies: check threads_read_replies permission or API availability")
-                comments.extend(item for item in record.get("comments", []) if item.get("source") == "threads")
+        for source, collect in (
+            ("mastodon", mastodon_replies),
+            ("bluesky", bluesky_replies),
+            ("threads", threads_replies),
+        ):
+            if target := targets.get(source):
+                previous = [item for item in record.get("comments", []) if item.get("source") == source]
+                comments.extend(safe_collect(f"{key} {source}", lambda: collect(target), previous))
         comments = dedupe([item for item in comments if item.get("text") or item.get("url")])
         if comments != record.get("comments", []):
             print(f"Collected {len(comments)} replies for {key}")

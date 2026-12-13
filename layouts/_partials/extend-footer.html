@@ -14,3 +14,10 @@
     {{ end }}
   </nav>
 {{ end }}
+<p class="footer-media-kit text-neutral-500 dark:text-neutral-400">
+  {{ if eq .Language.Lang "pt-br" }}
+    Este site faz parte da <a href="https://indieweb.org/" rel="indieweb">IndieWeb</a> e aceita <a href="https://indieweb.org/Webmention">Webmentions</a>.
+  {{ else }}
+    This site is part of the <a href="https://indieweb.org/" rel="indieweb">IndieWeb</a> and accepts <a href="https://indieweb.org/Webmention">Webmentions</a>.
+  {{ end }}
+</p>

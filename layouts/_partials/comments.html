@@ -1,0 +1,33 @@
+{{- if and .File (not .Draft) (in (slice "blog" "microposts") .Section) -}}
+{{- $pt := eq .Language.Lang "pt-br" -}}
+{{- $key := printf "%s/%s" .Section .File.TranslationBaseName -}}
+{{- $channels := site.Data.comments.channels -}}
+{{- $comments := where site.Data.comments.approved.comments "post" $key -}}
+<section id="comments" class="max-w-prose pt-8 print:hidden" aria-labelledby="comments-title">
+  <hr class="border-dotted border-neutral-300 dark:border-neutral-600" />
+  <h2 id="comments-title" class="mt-6 text-2xl font-bold">{{ cond $pt "Comentários" "Comments" }}</h2>
+  {{ range $comments }}
+    <article class="social-conversations__item">
+      <strong>{{ .author }}</strong>
+      <p class="social-conversations__content" style="white-space: pre-wrap">{{ .body }}</p>
+    </article>
+  {{ else }}
+    <p>{{ cond $pt "Ainda não há comentários aprovados." "No approved comments yet." }}</p>
+  {{ end }}
+  {{ with $channels.formspree_id }}
+    <form method="post" action="https://formspree.io/f/{{ . }}" class="site-comment-form mt-4">
+      <input type="hidden" name="post" value="{{ $key }}">
+      <label hidden>Website <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <label>{{ cond $pt "Nome público" "Public name" }} <input type="text" name="author" required maxlength="100" autocomplete="nickname"></label>
+      <label>{{ cond $pt "Comentário" "Comment" }} <textarea name="comment" required maxlength="3000" rows="4"></textarea></label>
+      <button type="submit">{{ cond $pt "Enviar para aprovação" "Submit for approval" }}</button>
+    </form>
+  {{ end }}
+  {{ with $channels.github_category }}
+    <p class="mt-4">
+      <a href="https://github.com/degeferreira/website/discussions/new?category={{ . | urlquery }}&amp;title={{ printf "Comment: %s" $key | urlquery }}&amp;body={{ printf "Post: %s\n\n%s" $key $.Permalink | urlquery }}">{{ cond $pt "Comentar com GitHub" "Comment with GitHub" }}</a>
+      <small class="block">{{ cond $pt "O envio é público no GitHub e só aparece aqui após aprovação." "Your submission is public on GitHub and appears here after approval." }}</small>
+    </p>
+  {{ end }}
+</section>
+{{- end -}}

@@ -1,0 +1,4 @@
+# Formspree form ID, without the https://formspree.io/f/ prefix.
+formspree_id: ""
+# GitHub Discussions category slug.
+github_category: general

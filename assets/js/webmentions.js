@@ -7,11 +7,12 @@
   const list = root.querySelector("[data-webmentions-list]");
   if (!target || !status || !list) return;
 
+  const pt = root.dataset.lang === "pt-br";
   const groups = {
-    replies: { title: "Replies", items: [] },
-    mentions: { title: "Mentions", items: [] },
-    likes: { title: "Likes", items: [] },
-    reposts: { title: "Reposts", items: [] },
+    replies: { title: pt ? "Respostas" : "Replies", items: [] },
+    mentions: { title: pt ? "Menções" : "Mentions", items: [] },
+    likes: { title: pt ? "Curtidas" : "Likes", items: [] },
+    reposts: { title: pt ? "Republicações" : "Reposts", items: [] },
   };
 
   function groupFor(item) {
@@ -39,12 +40,13 @@
     article.className = "webmentions__item";
 
     const author = item.author || {};
-    const source = text(item.url, "#");
-    const authorName = text(author.name, "Someone");
+    const candidate = text(item.url, text(item["wm-source"], ""));
+    const source = /^https?:\/\//i.test(candidate) ? candidate : null;
+    const authorName = text(author.name, pt ? "Visitante" : "Visitor");
 
-    const heading = document.createElement("a");
+    const heading = document.createElement(source ? "a" : "span");
     heading.className = "webmentions__author";
-    heading.href = source;
+    if (source) heading.href = source;
     heading.rel = "nofollow ugc noopener noreferrer";
     heading.target = "_blank";
     heading.textContent = authorName;
@@ -72,7 +74,7 @@
 
     const total = Object.values(groups).reduce((count, group) => count + group.items.length, 0);
     if (!total) {
-      status.textContent = "No webmentions yet.";
+      status.textContent = pt ? "Ainda não há Webmentions." : "No Webmentions yet.";
       return;
     }
 
@@ -94,6 +96,6 @@
     .then((response) => (response.ok ? response.json() : Promise.reject(new Error("Webmention request failed"))))
     .then((data) => render(Array.isArray(data.children) ? data.children : []))
     .catch(() => {
-      status.textContent = "Webmentions are temporarily unavailable.";
+      status.textContent = pt ? "Webmentions indisponíveis no momento." : "Webmentions are temporarily unavailable.";
     });
 })();

@@ -490,3 +490,31 @@ collections:
               - { label: Capítulos de livros, name: book_chapters, widget: markdown, required: false }
               - { label: Trabalhos em congressos, name: conference_work, widget: markdown, required: false }
               - { label: Relatórios de pesquisa, name: reports, widget: markdown, required: false }
+
+  - name: comments
+    label: Comentários aprovados
+    description: Adicione apenas comentários que você já revisou. Salvar publica o texto no site.
+    editor:
+      preview: false
+    files:
+      - name: approved
+        label: Comentários aprovados
+        file: data/comments/approved.yml
+        format: yaml
+        fields:
+          - label: Comentários
+            name: comments
+            widget: list
+            required: false
+            summary: "{{fields.author}} · {{fields.post}}"
+            fields:
+              - { label: Referência do texto, name: post, widget: string, hint: "Copie a referência recebida no formulário ou no GitHub. Exemplo de formato — blog/nome-do-arquivo.", pattern: ['^(blog|microposts)/[^/\s]+$', 'Informe a seção e o nome do arquivo sem a extensão.'] }
+              - { label: Nome público, name: author, widget: string }
+              - { label: Comentário público, name: body, widget: text }
+      - name: channels
+        label: Canais de envio
+        file: data/comments/channels.yml
+        format: yaml
+        fields:
+          - { label: ID público do Formspree, name: formspree_id, widget: string, required: false, hint: "Use apenas o identificador após /f/ no endereço do seu formulário.", pattern: ['^[A-Za-z0-9]*$', 'Use o identificador, sem o endereço completo.'] }
+          - { label: Categoria no GitHub Discussions, name: github_category, widget: string, required: false, hint: "Use o nome que aparece na URL da categoria, por exemplo general." }

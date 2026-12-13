@@ -308,6 +308,8 @@ def main() -> None:
     for path in site_dir.rglob("*"):
         if path.is_file() and path.suffix.lower() in {".html", ".xml", ".json", ".js", ".css", ".txt"}:
             text = path.read_text(encoding="utf-8", errors="ignore")
+            # The public Discussions link intentionally points to this GitHub repository.
+            text = text.replace('href="https://github.com/degeferreira/website/discussions/new?', 'href="https://github.com/discussions/new?')
             for pattern in bad_patterns:
                 if pattern in text:
                     fail(f"found forbidden URL fragment {pattern!r} in {path.relative_to(site_dir)}")

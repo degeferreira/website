@@ -14,8 +14,9 @@
       {{ .Content | emojify }}
     </div>
     <footer class="pt-8 print:hidden">
-      {{ partial "webmentions.html" . }}
+      {{ partial "comments.html" . }}
       {{ partial "social/conversations.html" . }}
+      {{ partial "webmentions.html" . }}
     </footer>
   </article>
 {{ end }}

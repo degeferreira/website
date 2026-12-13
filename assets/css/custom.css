@@ -1458,3 +1458,25 @@ footer:has(> .footer-tags) > .flex {
     row-gap: .5rem;
   }
 }
+
+.site-comment-form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.site-comment-form label:not([hidden]) {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.site-comment-form input:not([type="hidden"]),
+.site-comment-form textarea,
+.site-comment-form button {
+  border: 1px solid currentColor;
+  border-radius: 0.35rem;
+  padding: 0.4rem 0.55rem;
+}
+
+.site-comment-form button {
+  justify-self: start;
+}
