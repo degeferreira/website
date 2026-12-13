@@ -5,24 +5,11 @@
     <div class="flex flex-row items-center">
       {{ partial "logo.html" . }}
     </div>
-    <div class="header-navigation-controls">
-      {{ if .Site.Params.enableSearch }}
-        {{ .Scratch.Add "searchCount" 1 }}
-        <button id="search-button-{{ .Scratch.Get "searchCount" }}" class="header-search-button" type="button"
-          title="{{ i18n "search.open_button_title" }}" aria-label="{{ i18n "search.open_button_title" }}">
-          {{ partial "icon.html" "search" }}
-        </button>
-      {{ end }}
-      {{ if and .IsTranslated hugo.IsMultilingual }}
-        {{ .Scratch.Add "localeCount" 1 }}
-      {{ end }}
-      {{ partial "translations.html" . }}
-      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu"
-        aria-label="{{ if eq .Language.Lang "pt-br" }}Abrir menu{{ else }}Open menu{{ end }}">
-        <span class="mobile-menu-open-icon">{{ partial "icon.html" "bars" }}</span>
-        <span class="mobile-menu-close-icon">{{ partial "icon.html" "xmark" }}</span>
-      </button>
-    </div>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu"
+      aria-label="{{ if eq .Language.Lang "pt-br" }}Abrir menu{{ else }}Open menu{{ end }}">
+      <span class="mobile-menu-open-icon">{{ partial "icon.html" "bars" }}</span>
+      <span class="mobile-menu-close-icon">{{ partial "icon.html" "xmark" }}</span>
+    </button>
     {{/* Main menu */}}
     {{ if or .Site.Menus.main (.Site.Params.enableSearch | default false) }}
       <ul id="site-main-menu" class="flex list-none flex-col text-end sm:flex-row">
@@ -92,5 +79,18 @@
         {{ end }}
       </ul>
     {{ end }}
+    <div class="header-navigation-controls">
+      {{ if .Site.Params.enableSearch }}
+        {{ .Scratch.Add "searchCount" 1 }}
+        <button id="search-button-{{ .Scratch.Get "searchCount" }}" class="header-search-button" type="button"
+          title="{{ i18n "search.open_button_title" }}" aria-label="{{ i18n "search.open_button_title" }}">
+          {{ partial "icon.html" "search" }}
+        </button>
+      {{ end }}
+      {{ if and .IsTranslated hugo.IsMultilingual }}
+        {{ .Scratch.Add "localeCount" 1 }}
+      {{ end }}
+      {{ partial "translations.html" . }}
+    </div>
   </nav>
 </header>
