@@ -314,3 +314,21 @@ hugo server --environment v3-b --port 1316
 Os prompts e os arquivos das duas ilustrações estão em `design/v3-image-prompts.json` e `assets/img/profile-v3-*`. As variantes escuras são apresentadas por CSS, preservando os arquivos originais e sua transparência.
 
 A ilustração revisada está no commit marcado `site-v3-portrait-20261208`. Para restaurar somente a ilustração anterior, execute `git revert --no-edit site-v3-portrait-20261208` e publique normalmente. O arquivo editorial original permanece em `assets/img/profile-v3-editorial.*`.
+
+## Links e páginas institucionais
+
+- Em `config/_default/params.toml`, a tabela `[reformLinks]` define os destinos de
+  `newsletter`, `podcast`, `scholar` e `lattes`. Newsletter e Podcast usam
+  os mesmos destinos na navegação e nos ícones da homepage; basta substituir os
+  endereços de demonstração quando houver URLs definitivas.
+- O Sobre reúne as matérias publicadas em `content/en/media/` e
+  `content/pt/media/`. Para exibir a data da publicação original quando ela
+  difere da data do registro, cadastre o slug e a data ISO em
+  `data/media_publication_dates.toml`. Isso preserva a ordenação em Atualizações.
+- O Kit de mídia fica nas URLs existentes de Fotografias. Cadastre originais
+  para download em `data/media_kit.toml`, com endereço, dimensões e, quando
+  disponível, `credit`. As minibiografias usam os campos `bio` bilíngues do CMS.
+- Pesquisa mantém as URLs `/papers/` e `/pt-br/papers/`. O corpo Markdown reúne
+  os artigos científicos. No front matter de cada idioma, a tabela TOML opcional
+  `[research_sections]` aceita Markdown em `projects`, `interests`,
+  `book_chapters`, `conference_work` e `reports`.

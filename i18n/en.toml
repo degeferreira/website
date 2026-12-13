@@ -1,0 +1,89 @@
+[reform_profiles]
+other = "Profiles and feeds"
+
+[reform_email]
+other = "Email"
+
+[reform_newsletter]
+other = "Newsletter"
+
+[reform_podcast]
+other = "Podcast"
+
+[reform_scholar]
+other = "Google Scholar"
+
+[reform_github]
+other = "GitHub"
+
+[reform_linkedin]
+other = "LinkedIn"
+
+[reform_instagram]
+other = "Instagram"
+
+[reform_rss]
+other = "RSS feed"
+
+[reform_kofi]
+other = "Ko-fi"
+
+[reform_myanimelist]
+other = "MyAnimeList"
+
+[reform_orcid]
+other = "ORCID"
+
+[reform_researchgate]
+other = "ResearchGate"
+
+[reform_youtube]
+other = "YouTube"
+
+[reform_lattes]
+other = "Lattes CV"
+
+[reform_tags]
+other = "Tags"
+
+[reform_media]
+other = "In the media"
+
+[reform_kit]
+other = "Media Kit"
+
+[reform_photos]
+other = "Official photographs"
+
+[reform_download]
+other = "Download portrait"
+
+[reform_photo_alt]
+other = "Portrait of Douglas da Silva Ferreira"
+
+[reform_bio]
+other = "Short biography"
+
+[reform_contact]
+other = "Professional identification and contact"
+
+[reform_archive]
+other = "Photo archive"
+
+[reform_articles]
+other = "Scientific articles"
+
+[reform_projects]
+other = "Research projects"
+
+[reform_interests]
+other = "Research interests"
+
+[reform_book_chapters]
+other = "Book chapters"
+
+[reform_conference_work]
+other = "Conference presentations"
+
+[reform_reports]
+other = "Research reports"

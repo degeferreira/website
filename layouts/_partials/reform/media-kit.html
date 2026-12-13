@@ -1,0 +1,36 @@
+<div class="media-kit prose dark:prose-invert">
+  {{ with .Site.Data.media_kit.photos }}
+    <section>
+      <h2>{{ i18n "reform_photos" }}</h2>
+      {{ range . }}
+        <figure>
+          <img src="{{ .url | relURL }}" alt="{{ i18n "reform_photo_alt" }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" />
+          <figcaption>
+            <a href="{{ .url | relURL }}" download>{{ i18n "reform_download" }}</a>
+            <span>({{ .width }} × {{ .height }})</span>
+            {{ with .credit }}<div>{{ . }}</div>{{ end }}
+          </figcaption>
+        </figure>
+      {{ end }}
+    </section>
+  {{ end }}
+  <section>
+    <h2>{{ i18n "reform_bio" }}</h2>
+    {{ range slice "pt-br" "en" }}
+      {{ $lang := . }}
+      {{ with index $.Site.Data.site_settings $lang }}
+        <div lang="{{ $lang }}">
+          <h3>{{ cond (eq $lang "en") "English" "Português" }}</h3>
+          <p>{{ .bio | markdownify }}</p>
+        </div>
+      {{ end }}
+    {{ end }}
+  </section>
+  <section>
+    <h2>{{ i18n "reform_contact" }}</h2>
+    <p>Douglas da Silva Ferreira</p>
+    {{ range .Site.Language.Params.Author.links }}
+      {{ with .email }}<p><a href="{{ . | safeURL }}">{{ strings.TrimPrefix "mailto:" . }}</a></p>{{ end }}
+    {{ end }}
+  </section>
+</div>

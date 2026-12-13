@@ -2,9 +2,7 @@
   <header>
     <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
   </header>
-  <section class="prose mt-0 max-w-prose dark:prose-invert">
-    {{ .Content | emojify }}
-  </section>
+  {{ partial "reform/media-kit.html" . }}
   {{ $items := slice }}
   {{ range site.Sites }}
     {{ range where .RegularPages "Section" "photos" }}
@@ -16,6 +14,10 @@
       {{ $items = $items | append . }}
     {{ end }}
   {{ end }}
+  {{ $items = where $items "Params.image" "ne" nil }}
+  {{ if $items }}
+  <h2 class="mt-8">{{ i18n "reform_archive" }}</h2>
+  <div class="prose dark:prose-invert">{{ .Content | emojify }}</div>
   <section class="photo-masonry mt-8">
     {{ range sort $items "Date" "desc" }}
       {{ $image := .Params.image }}
@@ -33,4 +35,5 @@
       {{ end }}
     {{ end }}
   </section>
+  {{ end }}
 {{ end }}

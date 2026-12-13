@@ -84,7 +84,7 @@
                 {{ partial "translations.html" . }}
               {{ else }}
                 <a
-                  href="{{ .URL }}"
+                  href="{{ with .Params.configuredLink }}{{ index $.Site.Params.reformlinks . }}{{ else }}{{ .URL }}{{ end }}"
                   title="{{ .Title }}"
                   {{ with .Params.target }}target="{{ . }}"{{ end }}
                   >{{ with .Params.icon }}

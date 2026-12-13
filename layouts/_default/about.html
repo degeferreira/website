@@ -22,5 +22,9 @@
         {{ .Content | emojify }}
       </section>
     </div>
+    {{ partial "reform/about-media.html" . }}
+    {{ with .Site.GetPage "/photos" }}
+      <p class="about-media-kit"><a href="{{ .RelPermalink }}">{{ i18n "reform_kit" }}</a></p>
+    {{ end }}
   </article>
 {{ end }}

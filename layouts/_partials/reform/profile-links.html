@@ -1,0 +1,21 @@
+{{ $placement := . }}
+{{ $authorLinks := dict }}
+{{ $footer := slice }}
+{{ $home := slice "email" "newsletter" "podcast" "scholar" "github" "linkedin" "instagram" "rss" }}
+{{ range site.Language.Params.Author.links }}
+  {{ range $name, $url := . }}
+    {{ $authorLinks = merge $authorLinks (dict $name $url) }}
+    {{ if not (in $home $name) }}{{ $footer = $footer | append $name }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $links := merge $authorLinks site.Params.reformlinks (dict "rss" (printf "%sindex.xml" site.Home.RelPermalink)) }}
+{{ $names := cond (eq $placement "home") $home ($footer | append "lattes") }}
+<ul class="profile-links profile-links--{{ $placement }}" aria-label="{{ i18n "reform_profiles" }}">
+  {{ range $names }}
+    {{ $name := . }}
+    {{ with index $links $name }}
+      {{ $label := i18n (printf "reform_%s" $name) | default ($name | title) }}
+      <li><a href="{{ . | safeURL }}" title="{{ $label }}" aria-label="{{ $label }}"{{ if not (in (slice "rss" "newsletter" "podcast" "email") $name) }} rel="me"{{ end }}>{{ partial "icon.html" $name }}</a></li>
+    {{ end }}
+  {{ end }}
+</ul>

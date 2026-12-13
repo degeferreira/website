@@ -1,5 +1,5 @@
 +++
-title = "Photos"
+title = "Media Kit"
 description = "A visual notebook of photos and captions."
 +++
 

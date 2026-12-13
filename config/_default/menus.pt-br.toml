@@ -1,60 +1,51 @@
 [[main]]
-  name = "Sobre"
-  pageRef = "about"
+  name = "Escritos"
   weight = 10
+  pageRef = "blog"
 
 [[main]]
   name = "Atualizações"
-  pageRef = "updates"
   weight = 20
-
-[[main]]
-  name = "Escritos"
-  pageRef = "blog"
-  weight = 30
+  pageRef = "updates"
 
 [[main]]
   name = "Notas"
+  weight = 30
   pageRef = "microposts"
-  weight = 40
-
-[[main]]
-  name = "Fotografias"
-  pageRef = "photos"
-  weight = 50
 
 [[main]]
   name = "Leituras"
+  weight = 40
   pageRef = "books"
-  weight = 60
 
 [[main]]
-  name = "Na mídia"
-  pageRef = "media"
-  weight = 70
+  name = "Pesquisa"
+  weight = 50
+  pageRef = "papers"
 
 [[main]]
   name = "Ferramentas"
+  weight = 60
   pageRef = "tools"
-  weight = 75
 
 [[main]]
   name = "Newsletter"
-  pageRef = "newsletter"
-  title = "Circuitos Humanos: Receba uma seleção curada de links, notícias e leituras sobre capitalismo digital e usos emancipatórios da tecnologia."
-  weight = 80
+  weight = 70
+  identifier = "newsletter"
   [main.params]
-    class = "newsletter-link"
+    configuredLink = "newsletter"
 
 [[main]]
-  name = "Papers"
-  pageRef = "papers"
+  name = "Podcast"
+  weight = 80
+  identifier = "podcast"
+  [main.params]
+    configuredLink = "podcast"
+
+[[main]]
+  name = "Sobre"
   weight = 90
-
-[[main]]
-  name = "Tags"
-  pageRef = "tags"
-  weight = 100
+  pageRef = "about"
 
 [[main]]
   identifier = "Busca"

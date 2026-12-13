@@ -362,7 +362,7 @@ collections:
           - { label: Description, name: description, widget: text, required: false }
           - { label: Body, name: body, widget: markdown }
       - name: papers_en
-        label: Papers
+        label: Research
         file: content/en/papers/_index.md
         format: toml-frontmatter
         fields:
@@ -386,7 +386,7 @@ collections:
           - { label: Descrição, name: description, widget: text, required: false }
           - { label: Corpo, name: body, widget: markdown }
       - name: papers_pt
-        label: Papers
+        label: Pesquisa
         file: content/pt/papers/_index.md
         format: toml-frontmatter
         fields:

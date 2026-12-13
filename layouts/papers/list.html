@@ -4,7 +4,24 @@
       <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
     </header>
     <section class="papers-page__content prose max-w-prose dark:prose-invert">
+      <ul class="research-profiles">
+        {{ with .Site.Params.reformlinks.scholar }}<li><a href="{{ . }}">{{ i18n "reform_scholar" }}</a></li>{{ end }}
+        {{ range .Site.Language.Params.Author.links }}
+          {{ with .orcid }}<li><a href="{{ . }}">{{ i18n "reform_orcid" }}</a></li>{{ end }}
+        {{ end }}
+        {{ with .Site.Params.reformlinks.lattes }}<li><a href="{{ . }}">{{ i18n "reform_lattes" }}</a></li>{{ end }}
+      </ul>
+      {{ $sections := .Params.research_sections | default dict }}
+      {{ range slice "projects" "interests" }}
+        {{ $key := . }}
+        {{ with index $sections $key }}<h2>{{ i18n (printf "reform_%s" $key) }}</h2>{{ $.RenderString (dict "display" "block") . }}{{ end }}
+      {{ end }}
+      <h2>{{ i18n "reform_articles" }}</h2>
       {{ .Content | emojify }}
+      {{ range slice "book_chapters" "conference_work" "reports" }}
+        {{ $key := . }}
+        {{ with index $sections $key }}<h2>{{ i18n (printf "reform_%s" $key) }}</h2>{{ $.RenderString (dict "display" "block") . }}{{ end }}
+      {{ end }}
     </section>
   </article>
 {{ end }}
