@@ -280,7 +280,16 @@ body > header button[id^="appearance-switcher"] .icon {
 
 @media (max-width: 767px) {
   .header-navigation-controls {
-    gap: 0.25rem;
+    display: none;
+    justify-self: stretch;
+    justify-content: flex-end;
+    gap: .25rem;
+    padding-top: .375rem;
+    border-top: 1px solid var(--v3-rule);
+  }
+
+  .mobile-menu-expanded > .header-navigation-controls {
+    display: flex;
   }
 
   .site-navigation > .mobile-menu-toggle {
@@ -1207,9 +1216,7 @@ footer { border-radius: 0; }
   }
 
   body > header .site-navigation:not(.mobile-menu-expanded) {
-    grid-template-areas:
-      "brand toggle"
-      "controls controls";
+    grid-template-areas: "brand toggle";
   }
   body > header nav .header-brand__title { font-size: .6875rem; }
   .brand-monogram { font-size: 2rem; }
@@ -1246,7 +1253,7 @@ footer { border-radius: 0; }
 
 .profile-links--home {
   justify-content: center;
-  font-size: 1.32rem;
+  font-size: 1.452rem;
 }
 
 .profile-links--about {

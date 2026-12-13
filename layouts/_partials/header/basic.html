@@ -5,7 +5,7 @@
     <div class="flex flex-row items-center">
       {{ partial "logo.html" . }}
     </div>
-    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu"
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu site-menu-controls"
       aria-label="{{ if eq .Language.Lang "pt-br" }}Abrir menu{{ else }}Open menu{{ end }}">
       <span class="mobile-menu-open-icon">{{ partial "icon.html" "bars" }}</span>
       <span class="mobile-menu-close-icon">{{ partial "icon.html" "xmark" }}</span>
@@ -79,7 +79,7 @@
         {{ end }}
       </ul>
     {{ end }}
-    <div class="header-navigation-controls">
+    <div id="site-menu-controls" class="header-navigation-controls">
       {{ if .Site.Params.enableSearch }}
         {{ .Scratch.Add "searchCount" 1 }}
         <button id="search-button-{{ .Scratch.Get "searchCount" }}" class="header-search-button" type="button"
