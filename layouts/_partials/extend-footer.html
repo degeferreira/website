@@ -1,8 +1,9 @@
 {{ partialCached "reform/profile-links.html" "footer" site.Language.Lang "footer" }}
 {{ with .Site.GetPage "/tags" }}
-  <nav class="footer-tags" aria-label="{{ i18n "reform_tags" }}">
+  {{ $terms := .Pages.ByTitle }}
+  <nav class="footer-tags{{ with $terms }} footer-tags--populated{{ end }}" aria-label="{{ i18n "reform_tags" }}">
     <a class="footer-tags__index" href="{{ .RelPermalink }}">{{ i18n "reform_tags" }}</a>
-    {{ with .Pages.ByTitle }}
+    {{ with $terms }}
       <ul>
         {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
       </ul>

@@ -87,3 +87,9 @@ other = "Conference presentations"
 
 [reform_reports]
 other = "Research reports"
+
+[reform_banner]
+other = "Newsletter and Podcast"
+
+[reform_close_banner]
+other = "Close banner"

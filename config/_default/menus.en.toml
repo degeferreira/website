@@ -29,20 +29,6 @@
   pageRef = "tools"
 
 [[main]]
-  name = "Newsletter"
-  weight = 70
-  identifier = "newsletter"
-  [main.params]
-    configuredLink = "newsletter"
-
-[[main]]
-  name = "Podcast"
-  weight = 80
-  identifier = "podcast"
-  [main.params]
-    configuredLink = "podcast"
-
-[[main]]
   name = "About"
   weight = 90
   pageRef = "about"

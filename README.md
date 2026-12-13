@@ -319,7 +319,7 @@ A ilustração revisada está no commit marcado `site-v3-portrait-20261208`. Par
 
 - Em `config/_default/params.toml`, a tabela `[reformLinks]` define os destinos de
   `newsletter`, `podcast`, `scholar` e `lattes`. Newsletter e Podcast usam
-  os mesmos destinos na navegação e nos ícones da homepage; basta substituir os
+  os mesmos destinos na faixa fechável e nos ícones da homepage; basta substituir os
   endereços de demonstração quando houver URLs definitivas.
 - O Sobre reúne as matérias publicadas em `content/en/media/` e
   `content/pt/media/`. Para exibir a data da publicação original quando ela
