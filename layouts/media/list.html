@@ -1,29 +1,11 @@
-{{ define "main" }}
-  <header>
-    <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
-  </header>
-  <section class="prose mt-0 max-w-prose dark:prose-invert">
-    {{ .Content | emojify }}
-  </section>
-  {{ $items := where .Site.RegularPages "Lang" .Site.Language.Lang }}
-  {{ $items = where $items "Section" "media" }}
-  <section class="media-grid mt-8">
-    {{ range sort $items "Date" "desc" }}
-      {{ $page := . }}
-      {{ $title := .Title }}
-      {{ $link := .Params.external_url | default .Permalink }}
-      {{ $displayTitle := $title }}
-      {{ with .Params.outlet }}
-        {{ $displayTitle = printf "%s: %s" . $title }}
-      {{ end }}
-      <article class="media-card">
-        {{ with (.Params.image | default .Params.external_image) }}
-          {{ $src := partial "media/image-url.html" (dict "page" $page "image" .) }}
-          <a href="{{ $link }}"><img src="{{ $src }}" alt="{{ $title }}" loading="lazy" /></a>
-        {{ end }}
-        <h2><a href="{{ $link }}">{{ $displayTitle }}</a></h2>
-        {{ with .Description }}<p>{{ . }}</p>{{ end }}
-      </article>
-    {{ end }}
-  </section>
-{{ end }}
+{{- $target := printf "%s#in-the-media" (.Site.GetPage "/about").Permalink -}}
+<!doctype html>
+<html lang="{{ .Language.LanguageCode }}">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ .Title }}</title>
+    <link rel="canonical" href="{{ $target }}">
+    <meta http-equiv="refresh" content="0; url={{ $target }}">
+  </head>
+  <body><a href="{{ $target }}">{{ .Title }}</a></body>
+</html>

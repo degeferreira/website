@@ -1148,3 +1148,125 @@ footer { border-radius: 0; }
 @media (min-width: 768px) {
   .updates-feed__date time { font-size: .6875rem; white-space: nowrap; }
 }
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--site-icon);
+}
+
+.profile-links--home {
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.profile-links--footer {
+  margin-top: .75rem;
+  font-size: 1rem;
+}
+
+.profile-links a {
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+}
+
+.profile-links a:hover,
+.profile-links a:focus-visible,
+.footer-tags a:hover,
+.footer-tags a:focus-visible {
+  color: var(--site-accent);
+}
+
+.profile-links a:focus-visible,
+.footer-tags a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.footer-tags {
+  margin-top: .5rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+.footer-tags ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .85rem;
+  margin: .2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-tags__index {
+  font-weight: 600;
+}
+
+.about-media {
+  max-width: 65ch;
+  margin-top: 2rem;
+}
+
+.about-media h2 {
+  font-size: 1.375rem;
+}
+
+.about-media ul {
+  margin: .5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-media li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding-block: .65rem;
+  border-bottom: 1px solid var(--v3-rule);
+  line-height: 1.35;
+}
+
+.about-media img {
+  flex: none;
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+}
+
+.about-media__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .75rem;
+  font-size: .8125rem;
+  margin-top: .25rem;
+}
+
+.about-media-kit {
+  margin-top: 1rem;
+}
+
+.about-media a,
+.about-media-kit a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.media-kit figure img {
+  width: min(100%, 13rem);
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .profile-links--home {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(2rem, 1fr));
+    row-gap: .5rem;
+  }
+}

@@ -88,3 +88,9 @@ fingerprintAlgorithm = "sha256"
   # bing = ""
   # pinterest = ""
   # yandex = ""
+
+[reformLinks]
+  newsletter = "https://example.com/?newsletter"
+  podcast = "https://example.com/?podcast"
+  scholar = "https://scholar.google.com/citations?hl=pt-BR&user=IiDPzPYAAAAJ"
+  lattes = "http://lattes.cnpq.br/3225817615884745"

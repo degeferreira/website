@@ -1,0 +1,89 @@
+[reform_profiles]
+other = "Perfis e feeds"
+
+[reform_email]
+other = "E-mail"
+
+[reform_newsletter]
+other = "Newsletter"
+
+[reform_podcast]
+other = "Podcast"
+
+[reform_scholar]
+other = "Google Acadêmico"
+
+[reform_github]
+other = "GitHub"
+
+[reform_linkedin]
+other = "LinkedIn"
+
+[reform_instagram]
+other = "Instagram"
+
+[reform_rss]
+other = "Feed RSS"
+
+[reform_kofi]
+other = "Ko-fi"
+
+[reform_myanimelist]
+other = "MyAnimeList"
+
+[reform_orcid]
+other = "ORCID"
+
+[reform_researchgate]
+other = "ResearchGate"
+
+[reform_youtube]
+other = "YouTube"
+
+[reform_lattes]
+other = "Currículo Lattes"
+
+[reform_tags]
+other = "Tags"
+
+[reform_media]
+other = "Na mídia"
+
+[reform_kit]
+other = "Kit de mídia"
+
+[reform_photos]
+other = "Fotografias oficiais"
+
+[reform_download]
+other = "Baixar retrato"
+
+[reform_photo_alt]
+other = "Retrato de Douglas da Silva Ferreira"
+
+[reform_bio]
+other = "Minibiografia"
+
+[reform_contact]
+other = "Identificação profissional e contato"
+
+[reform_archive]
+other = "Arquivo de fotografias"
+
+[reform_articles]
+other = "Artigos científicos"
+
+[reform_projects]
+other = "Projetos de pesquisa"
+
+[reform_interests]
+other = "Linhas e interesses de investigação"
+
+[reform_book_chapters]
+other = "Capítulos de livros"
+
+[reform_conference_work]
+other = "Trabalhos apresentados em congressos"
+
+[reform_reports]
+other = "Relatórios de pesquisa"
