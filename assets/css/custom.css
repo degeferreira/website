@@ -1055,6 +1055,7 @@ body > header nav { align-items: center; gap: 2rem; }
 body > header nav > div:first-child { flex: 0 1 19rem; }
 body > header nav > ul { column-gap: 1rem; row-gap: .6rem; }
 body > header nav a { font-size: .9375rem; }
+body > header #site-main-menu > li > a { font-size: calc(.9375rem - .5pt); }
 .header-brand { gap: .75rem; }
 body > header nav .header-brand__title { font-size: .875rem; }
 .header-brand:focus-visible { outline-offset: 6px; }
@@ -1171,7 +1172,7 @@ footer { border-radius: 0; }
 .profile-links--footer {
   grid-area: profiles;
   display: grid;
-  grid-template-columns: repeat(2, auto);
+  grid-template-columns: repeat(5, auto);
   justify-self: end;
   gap: .125rem;
   font-size: 1rem;
@@ -1205,19 +1206,37 @@ footer { border-radius: 0; }
 footer:has(> .footer-tags) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  grid-template-areas: "credits profiles tags";
+  grid-template-areas:
+    "credits profiles tags"
+    "media-kit profiles tags";
   align-items: center;
-  gap: .75rem 1.125rem;
+  column-gap: 1.125rem;
 }
 
 footer:has(> .footer-tags--populated) {
   grid-template-areas:
     "tags tags tags"
-    "credits profiles profiles";
+    "credits profiles profiles"
+    "media-kit profiles profiles";
 }
 
 footer:has(> .footer-tags) > .flex {
   grid-area: credits;
+  align-self: end;
+}
+
+.footer-media-kit {
+  grid-area: media-kit;
+  align-self: start;
+  justify-self: start;
+  margin: .125rem 0 0;
+  font-size: calc(.75rem - .5pt);
+  line-height: 1.4;
+}
+
+.footer-media-kit a:hover,
+.footer-media-kit a:focus-visible {
+  text-decoration: underline;
 }
 
 .footer-tags {
@@ -1231,6 +1250,7 @@ footer:has(> .footer-tags) > .flex {
 
 .footer-tags--populated {
   flex-wrap: wrap;
+  margin-bottom: .75rem;
   padding-bottom: .75rem;
   border-bottom: 1px solid var(--v3-rule);
 }
@@ -1260,13 +1280,15 @@ footer:has(> .footer-tags) > .flex {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "credits profiles"
+      "media-kit profiles"
       ". tags";
   }
 
   footer:has(> .footer-tags--populated) {
     grid-template-areas:
       "tags tags"
-      "credits profiles";
+      "credits profiles"
+      "media-kit profiles";
   }
 
   footer:has(> .footer-tags) > .footer-tags:not(.footer-tags--populated) {
@@ -1276,7 +1298,7 @@ footer:has(> .footer-tags) > .flex {
 
 .about-media {
   max-width: 65ch;
-  margin-top: 2rem;
+  margin-top: 3.5rem;
 }
 
 .about-media h2 {
@@ -1315,6 +1337,12 @@ footer:has(> .footer-tags) > .flex {
 
 .about-media-kit {
   margin-top: 1rem;
+  font-size: .875rem;
+}
+
+.research-profiles {
+  margin: .5rem 0 1rem;
+  font-size: 1.2rem;
 }
 
 .about-media a,
