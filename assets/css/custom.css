@@ -1081,6 +1081,10 @@ picture.profile-illustration > img { border-radius: 0; }
 .author-social-links { font-size: 1.2rem; }
 .translation-notice { font-size: .6875rem; margin-top: .5rem; }
 .home-updates { max-width: calc(65ch + 10rem); margin-top: 2rem; }
+.home-updates > ul > li > :is(a[aria-label]:not([rel]), span[aria-current="page"]) {
+  font-size: calc(1em - 1pt);
+}
+
 .home-updates > h2 {
   font-family: "IBM Plex Sans", sans-serif;
   font-weight: 600;
