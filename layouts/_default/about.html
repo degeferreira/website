@@ -17,6 +17,7 @@
             <img class="about-page__photo" src="{{ . | relURL }}" alt="{{ $authorName }}" />
           {{ end }}
         {{ end }}
+        {{ partialCached "reform/profile-links.html" "about" .Site.Language.Lang "about" }}
       </aside>
       <section class="about-page__content prose mt-0 dark:prose-invert">
         {{ .Content | emojify }}

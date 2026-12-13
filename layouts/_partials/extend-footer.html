@@ -3,7 +3,6 @@
     <a href="{{ .RelPermalink }}">{{ i18n "reform_kit" }}</a>
   </p>
 {{ end }}
-{{ partialCached "reform/profile-links.html" "footer" site.Language.Lang "footer" }}
 {{ with .Site.GetPage "/tags" }}
   {{ $terms := .Pages.ByTitle }}
   <nav class="footer-tags{{ with $terms }} footer-tags--populated{{ end }}" aria-label="{{ i18n "reform_tags" }}">

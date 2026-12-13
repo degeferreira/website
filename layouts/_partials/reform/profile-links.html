@@ -1,15 +1,15 @@
 {{ $placement := . }}
 {{ $authorLinks := dict }}
-{{ $footer := slice }}
+{{ $additional := slice }}
 {{ $home := slice "email" "newsletter" "podcast" "scholar" "github" "linkedin" "instagram" "rss" }}
 {{ range site.Language.Params.Author.links }}
   {{ range $name, $url := . }}
     {{ $authorLinks = merge $authorLinks (dict $name $url) }}
-    {{ if not (in $home $name) }}{{ $footer = $footer | append $name }}{{ end }}
+    {{ if not (in $home $name) }}{{ $additional = $additional | append $name }}{{ end }}
   {{ end }}
 {{ end }}
 {{ $links := merge $authorLinks site.Params.reformlinks (dict "rss" (printf "%sindex.xml" site.Home.RelPermalink)) }}
-{{ $names := cond (eq $placement "home") $home ($footer | append "lattes") }}
+{{ $names := cond (eq $placement "home") $home ($home | append $additional | append "lattes") }}
 <ul class="profile-links profile-links--{{ $placement }}" aria-label="{{ i18n "reform_profiles" }}">
   {{ range $names }}
     {{ $name := . }}
