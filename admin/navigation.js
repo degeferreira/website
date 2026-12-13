@@ -76,6 +76,7 @@
   const sharedSections = [
     ['Kit de mídia', '/collections/media_kit'],
     ['Links e perfis', '/collections/profile_links'],
+    ['Comentários', '/collections/comments'],
   ];
 
   const route = () => window.location.hash.replace(/^#/, '');
