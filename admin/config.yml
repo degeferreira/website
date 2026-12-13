@@ -24,6 +24,7 @@ collections:
         file: data/site_settings/en.yml
         format: yaml
         fields:
+          - { label: Header subtitle, name: tagline, widget: string, required: false }
           - { label: Main introduction, name: headline, widget: text }
           - { label: Short author bio, name: bio, widget: text }
           - { label: Updates heading, name: updates_heading, widget: string }
@@ -33,9 +34,60 @@ collections:
         file: data/site_settings/pt-br.yml
         format: yaml
         fields:
+          - { label: Subtítulo do cabeçalho, name: tagline, widget: string, required: false }
           - { label: Apresentação principal, name: headline, widget: text }
           - { label: Biografia curta do autor, name: bio, widget: text }
           - { label: Título das atualizações, name: updates_heading, widget: string }
+
+  - name: profile_links
+    label: Links e perfis
+    description: Endereços públicos compartilhados pelas versões em português e inglês.
+    editor:
+      preview: false
+    files:
+      - name: public_links
+        label: Redes sociais, perfis e outros links
+        file: data/profile_links.yml
+        format: yaml
+        fields:
+          - { label: E-mail, name: email, widget: string, required: false, hint: "Digite apenas o endereço de e-mail, sem mailto." }
+          - { label: Bluesky, name: bluesky, widget: string, required: false }
+          - { label: Mastodon, name: mastodon, widget: string, required: false, hint: "URL pública do seu perfil. As credenciais de publicação são gerenciadas separadamente." }
+          - { label: Threads, name: threads, widget: string, required: false }
+          - { label: Instagram, name: instagram, widget: string, required: false }
+          - { label: GitHub, name: github, widget: string, required: false }
+          - { label: LinkedIn, name: linkedin, widget: string, required: false }
+          - { label: YouTube, name: youtube, widget: string, required: false, hint: "O endereço atual é provisório. Substitua pelo endereço do seu canal ou deixe em branco para ocultar." }
+          - { label: Letterboxd, name: letterboxd, widget: string, required: false }
+          - { label: Ko-fi, name: kofi, widget: string, required: false }
+          - { label: MyAnimeList, name: myanimelist, widget: string, required: false }
+          - { label: ResearchGate, name: researchgate, widget: string, required: false }
+          - { label: ORCID, name: orcid, widget: string, required: false }
+          - { label: Google Scholar, name: scholar, widget: string, required: false }
+          - { label: Currículo Lattes, name: lattes, widget: string }
+          - { label: Newsletter, name: newsletter, widget: string, required: false, hint: "Destino da faixa da homepage e dos atalhos do site." }
+          - { label: Podcast, name: podcast, widget: string, required: false, hint: "Destino da faixa da homepage e dos atalhos do site." }
+
+  - name: media_kit
+    label: Kit de mídia
+    editor:
+      preview: false
+    files:
+      - name: photographs
+        label: Fotografias oficiais para download
+        file: data/media_kit.toml
+        format: toml
+        fields:
+          - label: Fotografias
+            name: photos
+            widget: list
+            required: false
+            summary: "{{fields.url}}"
+            fields:
+              - { label: Arquivo original, name: url, widget: image }
+              - { label: Largura em pixels, name: width, widget: number, value_type: int, min: 1 }
+              - { label: Altura em pixels, name: height, widget: number, value_type: int, min: 1 }
+              - { label: Crédito da foto, name: credit, widget: string, required: false }
 
   - name: microposts_en
     label: Microposts (English)
@@ -97,10 +149,10 @@ collections:
     editor:
       preview: false
     fields:
-      - { label: SilverBullet ID, name: silverbullet_id, widget: hidden, required: false }
+      - { label: SilverBullet ID, name: silverbullet_id, widget: hidden }
       - { label: Automatic translation, name: auto_translated, widget: boolean, default: false, required: false, hint: "Disable to protect manual English editing." }
-      - { label: Translation source hash, name: translation_source_hash, widget: hidden, required: false }
-      - { label: Generated content hash, name: auto_generated_hash, widget: hidden, required: false }
+      - { label: Translation source hash, name: translation_source_hash, widget: hidden }
+      - { label: Generated content hash, name: auto_generated_hash, widget: hidden }
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime, default: "{{now}}" }
       - { label: Draft, name: draft, widget: boolean, default: true }
@@ -133,7 +185,7 @@ collections:
     editor:
       preview: false
     fields:
-      - { label: SilverBullet ID, name: silverbullet_id, widget: hidden, required: false }
+      - { label: SilverBullet ID, name: silverbullet_id, widget: hidden }
       - { label: Título, name: title, widget: string }
       - { label: Data, name: date, widget: datetime, default: "{{now}}" }
       - { label: Rascunho, name: draft, widget: boolean, default: true }
@@ -248,7 +300,7 @@ collections:
     create: true
     extension: md
     format: toml-frontmatter
-    preview_path: media/{{slug}}/
+    preview_path: "about/#in-the-media"
     editor:
       preview: false
     fields:
@@ -271,7 +323,7 @@ collections:
     create: true
     extension: md
     format: toml-frontmatter
-    preview_path: pt-br/media/{{slug}}/
+    preview_path: "pt-br/about/#in-the-media"
     editor:
       preview: false
     fields:
@@ -285,6 +337,25 @@ collections:
       - { label: Descrição, name: description, widget: text, required: false }
       - { label: Mostrar no feed geral, name: show_in_updates, widget: boolean, default: true }
       - { label: Corpo, name: body, widget: markdown, required: false }
+
+  - name: media_dates
+    label: Datas originais da imprensa
+    editor:
+      preview: false
+    files:
+      - name: publication_dates
+        label: Datas exibidas em Na mídia
+        file: data/media_publication_dates.toml
+        format: toml
+        fields:
+          - label: Datas de publicação
+            name: dates
+            widget: keyvalue
+            root: true
+            required: false
+            key_label: Slug da matéria
+            value_label: Data original (AAAA-MM-DD)
+            hint: Use o mesmo slug da matéria em ambos os idiomas. O campo Data do registro continua definindo a posição em Atualizações.
 
   - name: tools_en
     label: Tools (English)
@@ -360,6 +431,8 @@ collections:
           - { label: Date, name: date, widget: datetime, required: false }
           - { label: Draft, name: draft, widget: boolean, required: false, default: false }
           - { label: Description, name: description, widget: text, required: false }
+          - { label: Portrait, name: image, widget: image, required: false }
+          - { name: layout, widget: hidden, default: about }
           - { label: Body, name: body, widget: markdown }
       - name: papers_en
         label: Research
@@ -368,7 +441,18 @@ collections:
         fields:
           - { label: Title, name: title, widget: string }
           - { label: Description, name: description, widget: text, required: false }
-          - { label: Body, name: body, widget: markdown }
+          - { label: Scientific articles, name: body, widget: markdown }
+          - label: Other research sections
+            name: research_sections
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Research projects, name: projects, widget: markdown, required: false }
+              - { label: Research interests, name: interests, widget: markdown, required: false }
+              - { label: Book chapters, name: book_chapters, widget: markdown, required: false }
+              - { label: Conference presentations, name: conference_work, widget: markdown, required: false }
+              - { label: Research reports, name: reports, widget: markdown, required: false }
 
   - name: pages_pt
     label: Pages (Português)
@@ -384,6 +468,8 @@ collections:
           - { label: Data, name: date, widget: datetime, required: false }
           - { label: Rascunho, name: draft, widget: boolean, required: false, default: false }
           - { label: Descrição, name: description, widget: text, required: false }
+          - { label: Retrato, name: image, widget: image, required: false }
+          - { name: layout, widget: hidden, default: about }
           - { label: Corpo, name: body, widget: markdown }
       - name: papers_pt
         label: Pesquisa
@@ -392,4 +478,15 @@ collections:
         fields:
           - { label: Título, name: title, widget: string }
           - { label: Descrição, name: description, widget: text, required: false }
-          - { label: Corpo, name: body, widget: markdown }
+          - { label: Artigos científicos, name: body, widget: markdown }
+          - label: Outras seções de pesquisa
+            name: research_sections
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Projetos de pesquisa, name: projects, widget: markdown, required: false }
+              - { label: Linhas e interesses de investigação, name: interests, widget: markdown, required: false }
+              - { label: Capítulos de livros, name: book_chapters, widget: markdown, required: false }
+              - { label: Trabalhos em congressos, name: conference_work, widget: markdown, required: false }
+              - { label: Relatórios de pesquisa, name: reports, widget: markdown, required: false }
