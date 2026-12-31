@@ -6,9 +6,6 @@
       <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
         {{ .Title | emojify }}
       </h1>
-      {{ with .Site.GetPage "/photos" }}
-        <a class="about-media-kit" href="{{ .RelPermalink }}">{{ i18n "reform_kit" }}</a>
-      {{ end }}
     </header>
     <div class="about-page__layout">
       <aside class="about-page__media">
@@ -31,6 +28,11 @@
           {{ end }}
         {{ end }}
         {{ $bio | emojify }}
+        {{ with .Site.GetPage "/photos" }}
+          <footer class="about-media-kit">
+            <a href="{{ .RelPermalink }}">{{ i18n "reform_kit" }}</a>
+          </footer>
+        {{ end }}
       </section>
     </div>
   </article>

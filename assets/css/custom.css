@@ -1341,15 +1341,10 @@ footer { border-radius: 0; }
   margin-inline-end: .65rem;
 }
 
-.about-page__header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
 .about-media-kit {
   font-size: 1rem;
+  margin-top: 1.5rem;
+  text-align: right;
 }
 
 .research-profiles {
@@ -1358,7 +1353,7 @@ footer { border-radius: 0; }
 }
 
 .media-list a,
-.about-media-kit {
+.about-media-kit a {
   text-decoration: underline;
   text-underline-offset: .15em;
 }
