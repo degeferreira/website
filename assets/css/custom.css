@@ -1,14 +1,21 @@
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4.ttf") format("truetype");
-  font-weight: 200 900;
+  font-family: "Alegreya";
+  src: url("/fonts/alegreya-400.ttf") format("truetype");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-italic.ttf") format("truetype");
-  font-weight: 200 900;
+  font-family: "Alegreya";
+  src: url("/fonts/alegreya-600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url("/fonts/alegreya-italic-400.ttf") format("truetype");
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
@@ -156,7 +163,7 @@ body > header .icon,
 }
 
 body, .font-sans, .font-serif, .font-mono, button, input, textarea, select {
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: "Alegreya", Georgia, serif;
   font-optical-sizing: auto;
 }
 
@@ -234,7 +241,6 @@ body > header.compact-header {
 }
 .mobile-menu-toggle {
   grid-area: toggle;
-  min-height: 36px;
   color: inherit;
 }
 .site-navigation > #site-main-menu {
@@ -249,30 +255,82 @@ body > header.compact-header {
   justify-self: start;
   gap: .75rem;
 }
-.site-navigation:not(.mobile-menu-expanded) > :is(#site-main-menu, .header-navigation-controls) {
+.site-navigation:not(.mobile-menu-expanded) > :is(#site-main-menu, .header-navigation-controls, #home-portrait) {
   display: none;
 }
+.mobile-menu-toggle {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+}
+.menu-bars,
+.menu-bars::before,
+.menu-bars::after {
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+.menu-bars { position: relative; }
+.menu-bars::before,
+.menu-bars::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+}
+.menu-bars::before { top: -6px; }
+.menu-bars::after { top: 6px; }
+.mobile-menu-expanded .menu-bars { background: transparent; }
+.mobile-menu-expanded .menu-bars::before { top: 0; transform: rotate(45deg); }
+.mobile-menu-expanded .menu-bars::after { top: 0; transform: rotate(-45deg); }
+
 .home-navigation {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    "brand links toggle"
+    "menu menu menu"
+    "controls controls controls"
+    "portrait portrait portrait";
+  gap: .65rem 1rem;
+  padding-block: 1.25rem;
+  margin-bottom: 1rem;
+}
+.home-identity {
+  grid-area: brand;
+  justify-self: start;
+  width: max-content;
   max-width: 100%;
-  gap: .25rem 1.2rem;
-  margin-bottom: .85rem;
+  text-align: left;
 }
 .home-links {
-  grid-area: brand;
-  justify-self: end;
+  grid-area: links;
   display: flex;
-  justify-content: flex-end;
-  gap: 1.2rem;
+  gap: 1.5rem;
 }
 .home-navigation > #site-main-menu {
-  flex-basis: 100%;
-  justify-content: center;
-  max-width: 32rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-top: .75rem;
 }
-.home-navigation .header-navigation-controls { flex-basis: 100%; justify-content: center; }
+.home-navigation > #site-main-menu a {
+  display: block;
+  padding-block: .4rem;
+}
+.home-navigation .header-navigation-controls { justify-self: center; }
+#home-portrait { grid-area: portrait; justify-self: center; }
+@media (min-width: 768px) {
+  .home-navigation .home-primary-link { display: none; }
+}
+@media (max-width: 767px) {
+  .home-navigation {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand toggle" "menu menu" "controls controls" "portrait portrait";
+    column-gap: .5rem;
+  }
+  .home-links { display: none; }
+}
 .site-navigation :is(a, button):hover { color: var(--site-link); }
 .site-navigation .header-theme-locale .group:focus-within > div { visibility: visible; }
 
@@ -448,16 +506,6 @@ body > header nav a[title*="Human Circuits"] {
 
 .home-updates {
   max-width: 65ch;
-}
-
-.home-profile__name {
-  font-weight: 400;
-  font-size: 39.2px;
-  line-height: 1.3;
-}
-
-.home-profile__name em {
-  font-style: normal;
 }
 
 .name-cycle {
@@ -888,11 +936,11 @@ picture.profile-illustration { width: 112px; margin-bottom: .5rem; }
 picture.profile-illustration > img { border-radius: 0; }
 .dark .profile-illustration--v3 { filter: invert(1) hue-rotate(180deg); }
 .home-profile__name {
-  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -.035em;
-  margin: 0 0 .6rem;
+  margin: 0 0 .25rem;
 }
 .home-profile__headline {
   color: var(--site-text);
@@ -1080,7 +1128,7 @@ picture.profile-illustration > img { border-radius: 0; }
 footer { border-radius: 0; }
 @media (max-width: 767px) {
   picture.profile-illustration { width: 84px; }
-  .home-profile__name { font-size: min(8vw, 1.875rem); }
+  .home-profile__name { font-size: min(7vw, 1.5rem); }
   .home-profile__headline { font-size: calc(.9375rem - .5pt); line-height: 1.4; margin-bottom: .5rem; }
   .home-updates { margin-top: 1.5rem; }
   .home-updates > h2 { font-size: 1.375rem; }
@@ -1102,9 +1150,12 @@ footer { border-radius: 0; }
 }
 
 .profile-links--home {
-  justify-content: center;
-  font-size: 1.452rem;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 0;
+  font-size: clamp(.8rem, 1.1vw, 1rem);
 }
+.profile-links--home .icon { padding: 0; }
 
 .profile-links--about {
   margin-top: .5rem;
@@ -1136,6 +1187,12 @@ footer { border-radius: 0; }
   place-items: center;
   min-width: 1.75rem;
   min-height: 1.75rem;
+}
+
+.profile-links--home a {
+  min-width: 0;
+  min-height: 1.5rem;
+  padding-inline: .12rem;
 }
 
 .profile-links--about a {
@@ -1334,20 +1391,6 @@ footer:has(> .footer-tags) > .flex {
 .media-kit figure img {
   width: min(100%, 13rem);
   height: auto;
-}
-
-@media (max-width: 767px) {
-  .profile-links--home {
-    flex-wrap: nowrap;
-    gap: clamp(.1rem, 1vw, .35rem);
-    font-size: clamp(1.05rem, 5.5vw, 1.452rem);
-    max-inline-size: 100%;
-  }
-
-  .profile-links--home a {
-    min-inline-size: clamp(1.5rem, 8vw, 2.25rem);
-    min-block-size: 2.25rem;
-  }
 }
 
 .site-comment-form {

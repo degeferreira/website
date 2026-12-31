@@ -1,5 +1,18 @@
 <nav class="site-navigation{{ if .IsHome }} home-navigation{{ end }}" aria-label="{{ cond (eq .Language.Lang "pt-br") "Navegação principal" "Main navigation" }}">
   {{ if .IsHome }}
+    <div class="home-identity">
+      <h1 class="p-name home-profile__name">
+        {{ $name := site.Language.Params.Author.name | default site.Title }}
+        {{ if eq $name "Degê Ferreira" }}
+          <span class="sr-only value">{{ $name }}</span>
+          <span class="name-cycle" aria-hidden="true">
+            <span class="name-cycle__measure">Douglas Ferreira</span>
+            <span class="name-cycle__display"><span data-name-cycle data-variant="dege">Degê</span><span> Ferreira</span></span>
+          </span>
+        {{ else }}{{ $name }}{{ end }}
+      </h1>
+      {{ partialCached "reform/profile-links.html" "home" .Site.Language.Lang "home" }}
+    </div>
     <div class="home-links">
       {{ range .Site.Menus.main }}
         {{ if in (slice "blog" "about") .PageRef }}
@@ -10,16 +23,18 @@
   {{ else }}
     <a class="site-signature" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.author.name }}</a>
   {{ end }}
-  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu site-menu-controls">Menu</button>
+  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu site-menu-controls{{ if .IsHome }} home-portrait{{ end }}" aria-label="Menu">
+    <span class="menu-bars" aria-hidden="true"></span>
+  </button>
     {{/* Main menu */}}
     {{ if or .Site.Menus.main (.Site.Params.enableSearch | default false) }}
       <ul id="site-main-menu" class="list-none">
         {{ if .Site.Menus.main }}
           {{ range .Site.Menus.main }}
-            {{ if or (in (slice "locale" "search") .Params.action) (and $.IsHome (in (slice "blog" "about") .PageRef)) }}
+            {{ if in (slice "locale" "search") .Params.action }}
               {{ continue }}
             {{ end }}
-            <li class="group">
+            <li class="group{{ if and $.IsHome (in (slice "blog" "about") .PageRef) }} home-primary-link{{ end }}">
               {{ if eq .Params.action "appearance" }}
                 {{ $.Scratch.Add "switchCount" 1 }}
                 <button
@@ -93,5 +108,9 @@
       {{ end }}
       {{ partial "translations.html" . }}
     </div>
-  </nav>
+  {{ if .IsHome }}
+    <div id="home-portrait">
+      {{ partial "header/portrait.html" . }}
+    </div>
+  {{ end }}
 </nav>
