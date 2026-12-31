@@ -1039,7 +1039,6 @@ time, .updates-feed__caption, .translation-notice,
 .book-single__meta, .photo-single figcaption, .photo-masonry__item p {
   font-family: "IBM Plex Mono", monospace;
 }
-.about-page__content.prose { text-align: left; }
 a:focus-visible, button:focus-visible, input:focus-visible,
 textarea:focus-visible, select:focus-visible {
   outline: 2px solid var(--site-accent);
@@ -1216,6 +1215,21 @@ picture.profile-illustration > img { border-radius: 0; }
   font-size: calc(var(--prose-font-size) - .5pt);
   line-height: 1.8;
   max-width: 65ch;
+}
+
+#main-content .prose p {
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+#main-content .prose p:not(:where(.updates-feed__row *, figure *, li *, .not-prose *, .sr-only)) {
+  text-indent: 2ch;
+}
+#main-content .prose p:has(+ p) {
+  margin-bottom: 0;
+}
+#main-content .prose p + p {
+  margin-top: 0;
 }
 
 #main-content .updates-feed .e-content.prose {
@@ -1621,13 +1635,6 @@ body > header.reading-header .site-navigation {
   margin-bottom: 1.25em;
   text-wrap: balance;
   color: var(--site-text);
-}
-.reading-header + div .e-content > p:has(+ p) {
-  margin-bottom: 0;
-}
-.reading-header + div .e-content > p + p {
-  margin-top: 0;
-  text-indent: 2ch;
 }
 .reading-header + div .e-content > :is(h2, h3, h4) {
   text-align: center;
