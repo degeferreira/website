@@ -1,5 +1,5 @@
-Custom outline adaptations for Letterboxd, Ko-fi, MyAnimeList, ORCID and
-ResearchGate, created for this site in 2026. These are unofficial navigation
+Custom outline adaptations for Letterboxd, Ko-fi and MyAnimeList, created
+for this site in 2026. These are unofficial navigation
 symbols, not replacement brand identities. Brand names and marks remain the
 property of their respective owners.
 
