@@ -1,0 +1,97 @@
+<nav class="site-navigation{{ if .IsHome }} home-navigation{{ end }}" aria-label="{{ cond (eq .Language.Lang "pt-br") "Navegação principal" "Main navigation" }}">
+  {{ if .IsHome }}
+    <div class="home-links">
+      {{ range .Site.Menus.main }}
+        {{ if in (slice "blog" "about") .PageRef }}
+          <a href="{{ .URL }}">{{ .Name }}</a>
+        {{ end }}
+      {{ end }}
+    </div>
+  {{ else }}
+    <a class="site-signature" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.author.name }}</a>
+  {{ end }}
+  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu site-menu-controls">Menu</button>
+    {{/* Main menu */}}
+    {{ if or .Site.Menus.main (.Site.Params.enableSearch | default false) }}
+      <ul id="site-main-menu" class="list-none">
+        {{ if .Site.Menus.main }}
+          {{ range .Site.Menus.main }}
+            {{ if or (in (slice "locale" "search") .Params.action) (and $.IsHome (in (slice "blog" "about") .PageRef)) }}
+              {{ continue }}
+            {{ end }}
+            <li class="group">
+              {{ if eq .Params.action "appearance" }}
+                {{ $.Scratch.Add "switchCount" 1 }}
+                <button
+                  id="appearance-switcher-{{ $.Scratch.Get "switchCount" }}"
+                  type="button"
+                  aria-label="appearance switcher"
+                >
+                  <span
+                    class="group-dark:hover:text-primary-400 inline transition-colors group-hover:text-primary-600 dark:hidden"
+                    title="{{ i18n "footer.dark_appearance" }}"
+                  >
+                    {{ with .Params.icon | default "moon" }}
+                      {{- partial "icon.html" . -}}
+                    {{- end -}}
+                    {{- if .Params.showName | default true -}}
+                      <span
+                        class="decoration-primary-500 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2"
+                        >{{ .Name | markdownify | emojify }}</span
+                      >
+                    {{ end }}
+                  </span>
+                  <span
+                    class="group-dark:hover:text-primary-400 hidden transition-colors group-hover:text-primary-600 dark:inline"
+                    title="{{ i18n "footer.light_appearance" }}"
+                  >
+                    {{ with .Params.icon | default "sun" }}
+                      {{ partial "icon.html" . }}
+                    {{ end }}
+                    {{ if .Params.showName | default true }}
+                      <span
+                        class="decoration-primary-500 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2"
+                        >{{ .Name | markdownify | emojify }}</span
+                      >
+                    {{ end }}
+                  </span>
+                </button>
+              {{ else }}
+                <a
+                  href="{{ .URL }}"
+                  title="{{ .Title }}"
+                  {{ with .Params.target }}target="{{ . }}"{{ end }}
+                  >{{ with .Params.icon }}
+                    <span
+                      class="group-dark:hover:text-primary-400 transition-colors group-hover:text-primary-600"
+                    >
+                      {{- partial "icon.html" . -}}
+                    </span>
+                  {{- end -}}{{- if .Params.showName | default true -}}
+                    <span
+                      class="decoration-primary-500 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2"
+                      >{{ .Name | markdownify | emojify }}</span
+                    >
+                  {{ end }}</a
+                >
+              {{ end }}
+            </li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    {{ end }}
+    <div id="site-menu-controls" class="header-navigation-controls">
+      {{ if .Site.Params.enableSearch }}
+        {{ .Scratch.Add "searchCount" 1 }}
+        <button id="search-button-{{ .Scratch.Get "searchCount" }}" class="header-search-button" type="button"
+          title="{{ i18n "search.open_button_title" }}" aria-label="{{ i18n "search.open_button_title" }}">
+          {{ partial "icon.html" "search" }}
+        </button>
+      {{ end }}
+      {{ if and .IsTranslated hugo.IsMultilingual }}
+        {{ .Scratch.Add "localeCount" 1 }}
+      {{ end }}
+      {{ partial "translations.html" . }}
+    </div>
+  </nav>
+</nav>

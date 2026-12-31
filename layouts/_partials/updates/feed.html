@@ -1,15 +1,19 @@
 {{- $sections := slice "blog" "microposts" "photos" "books" "media" -}}
+{{- $writings := eq .Section "blog" -}}
+{{- if $writings }}{{ $sections = slice "blog" }}{{ end -}}
 {{- $pages := where .Site.RegularPages "Section" "in" $sections -}}
 {{- $hidden := where (where $pages "Section" "photos") "Params.show_in_updates" false -}}
 {{- $pages = complement $hidden $pages -}}
 {{- $dated := where $pages "Date.Year" "gt" 1 -}}
 {{- $years := $dated.GroupByDate "2006" "desc" -}}
 {{- $pt := eq .Language.Lang "pt-br" -}}
-<div class="updates-feed h-feed">
+{{- $label := cond $pt "Atualizações por ano" "Updates by year" -}}
+{{- if $writings }}{{ $label = cond $pt "Escritos por ano" "Writings by year" }}{{ end -}}
+<div class="updates-feed h-feed{{ if $writings }} writings-feed{{ end }}">
   {{ range $years }}
     {{ $year := .Key }}
     <section class="updates-year" id="ano-{{ $year }}">
-      <nav class="updates-years" aria-label="{{ cond $pt "Atualizações por ano" "Updates by year" }}">
+      <nav class="updates-years" aria-label="{{ $label }}">
         {{ if $.IsHome }}<span aria-hidden="true">(</span>{{ end }}
         {{ range $index, $entry := $years }}
           {{ if $index }}<span aria-hidden="true">|</span>{{ end }}
@@ -21,7 +25,7 @@
         {{ $date := (index .Pages 0).Date }}
         <h3 class="updates-month">{{ $date | time.Format "January" }}</h3>
         {{ range .Pages.ByDate.Reverse }}
-          {{ partial "updates/item.html" (dict "page" . "home" $.IsHome) }}
+          {{ partial "updates/item.html" (dict "page" . "home" $.IsHome "writings" $writings) }}
         {{ end }}
       {{ end }}
     </section>

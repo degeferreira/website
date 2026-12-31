@@ -4,7 +4,7 @@
   {{ end }} flex flex-col items-center justify-center text-center"
 >
   {{ $settings := index .Site.Data.site_settings .Site.Language.Lang | default dict }}
-  {{ partial "profile.html" }}
+  {{ partial "profile.html" (dict "context" .) }}
   <section class="prose dark:prose-invert">{{ .Content | emojify }}</section>
   {{ with $settings.translation_notice }}<p class="translation-notice">{{ . }}</p>{{ end }}
 </article>

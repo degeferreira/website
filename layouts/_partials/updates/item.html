@@ -1,4 +1,5 @@
 {{ $home := .home }}
+{{ $writings := .writings }}
 {{ with .page }}
 {{ $page := . }}
 {{ $title := .Title }}
@@ -32,7 +33,19 @@
       <a class="u-url" href="{{ .Permalink }}" hidden></a>
     {{ end }}
   </div>
-  {{ if or (not $home) (eq .Section "photos") }}
+  {{ if $writings }}
+    {{ $summary := strings.TrimSpace .Description }}
+    {{ if not $summary }}
+      {{ range findRE `(?s)<p(?:\s[^>]*)?>.*?</p>` .Content }}
+        {{ $text := . | plainify | htmlUnescape | strings.TrimSpace }}
+        {{ if $text }}
+          {{ $summary = truncate 240 $text }}
+          {{ break }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ with $summary }}<p class="p-summary writings-summary">{{ . }}</p>{{ end }}
+  {{ else if or (not $home) (eq .Section "photos") }}
     <div class="updates-feed__body">
       {{ if not $home }}
         {{ with (.Params.image | default .Params.external_image) }}

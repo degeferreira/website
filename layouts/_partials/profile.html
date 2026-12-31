@@ -29,6 +29,7 @@
       </span>
     {{ else }}{{ $name }}{{ end }}
   </h1>
+  {{ with .context }}{{ partial "header/navigation.html" . }}{{ end }}
   <a class="u-url sr-only" href="{{ site.Home.Permalink }}">{{ site.Home.Permalink }}</a>
   {{ with $settings.headline | default site.Language.Params.Author.headline }}
     <h2 class="p-note home-profile__headline text-neutral-500 dark:text-neutral-400">
