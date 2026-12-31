@@ -7,8 +7,14 @@ other = "E-mail"
 [reform_newsletter]
 other = "Newsletter"
 
+[banner_newsletter]
+other = "Leia a Tecnorama"
+
 [reform_podcast]
 other = "Podcast"
+
+[banner_podcast]
+other = "Ouça Desvios de Conduta"
 
 [reform_scholar]
 other = "Google Acadêmico"
