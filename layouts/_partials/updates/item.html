@@ -24,7 +24,6 @@
       <span class="p-name" hidden>{{ .Plain | truncate 120 }}</span>
       <div class="e-content prose dark:prose-invert">{{ .Content | emojify }}</div>
     {{ end }}
-    {{ if and $hasRealDate (not $isMicro) }}<span class="updates-feed__leader" aria-hidden="true"></span>{{ end }}
     {{ if $hasRealDate }}
       <a class="u-url updates-feed__date" aria-label="{{ .Date | time.Format ":date_medium" }}" href="{{ .Permalink }}">
         <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Day }}</time>

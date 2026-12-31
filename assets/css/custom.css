@@ -548,7 +548,6 @@ body > header nav a[title*="Human Circuits"] {
 }
 
 .social-conversations__item,
-.updates-feed__item,
 .micropost-list__item,
 .writings-list__item {
   border-top: 1px dotted rgb(var(--color-neutral-300));
@@ -1062,12 +1061,9 @@ picture.profile-illustration > img { border-radius: 0; }
   gap: .6rem;
   overflow-wrap: anywhere;
 }
-.updates-feed__leader {
-  flex: 1 0 1rem;
-  border-bottom: 1px dotted var(--v3-rule);
-}
 .updates-feed__date {
   flex: 0 0 1.5rem;
+  margin-inline-start: auto;
   text-align: right;
   color: var(--site-muted);
 }
@@ -1138,7 +1134,6 @@ picture.profile-illustration > img { border-radius: 0; }
   --prose-font-size: 16.5px;
   line-height: 1.875rem;
   color: var(--site-muted);
-  margin-inline-end: auto;
   position: relative;
 }
 .updates-feed__item--compact-note .e-content::before {
