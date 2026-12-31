@@ -6,6 +6,6 @@
     {{ if and $links.newsletter $links.podcast }}<span aria-hidden="true">·</span>{{ end }}
     {{ with $links.podcast }}<a href="{{ . }}">{{ i18n "reform_podcast" }}</a>{{ end }}
   </p>
-  <button type="button" class="newsletter-test-banner__close" aria-label="{{ i18n "reform_close_banner" }}" title="{{ i18n "reform_close_banner" }}">{{ partial "icon.html" "xmark" }}</button>
+  <button type="button" class="newsletter-test-banner__close" aria-label="{{ i18n "reform_close_banner" }}" title="{{ i18n "reform_close_banner" }}"></button>
 </aside>
 {{ end }}
