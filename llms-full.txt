@@ -59,7 +59,7 @@ Section: microposts
 Published: 2026-10-09
 
 
-Summary: testing integration with Threads + Instagram and the website; automatic publishing.
+Summary: testing the integration with Threads + Instagram and the website; automatic publishing.
 
 
 ### 2026-10-09 08:27
@@ -79,7 +79,7 @@ Section: microposts
 Published: 2026-10-09
 
 
-Summary: testing the website integration with Threads
+Summary: Testing the website integration with Threads
 
 
 ### 2026-10-03 13:00
@@ -99,10 +99,10 @@ Section: microposts
 Published: 2026-07-13
 
 
-Summary: I finally finished setting this thing up. I’ll fill in the missing fields soon. That’s enough for today!
+Summary: Finally finished setting this thing up. I’ll fill in the missing fields soon. Calling it a day!
 
 
-### TikTok Redefines How Generation Z Searches for Information and Shapes Its Behavior
+### TikTok Redefines How Gen Z Searches for Information and Shapes Their Behavior
 URL: https://degeferreira.me/media/tiktok-redefine-a-forma-de-buscar-informacao-e-influencia-comportamento-da-geracao-z/
 Language: en
 Section: media
@@ -118,6 +118,6 @@ Section: books
 Published: 2026-07-13
 
 
-Summary: So far, I’m enjoying it a lot, mainly because it resonates with this stage of life, when we grow so distant from our friends and wish they were still close. Also because I lost a friend I love very much—we stopped speaking.
+Summary: So far, I’m enjoying it a lot, mainly because it resonates with this stage of life, when we drift so far away from our friends and wish they were close. Also because I lost a friend I love very much—we stopped talking.
 
 
