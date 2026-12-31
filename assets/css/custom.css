@@ -974,7 +974,7 @@ picture.profile-illustration { width: 192px; margin: 0 auto .5rem; }
 picture.profile-illustration > img { border-radius: 0; }
 .dark .profile-illustration--v3 { filter: invert(1) hue-rotate(180deg); }
 .home-profile__name {
-  font-size: inherit;
+  font-size: calc(1em + 1pt);
   font-weight: 400;
   line-height: inherit;
   margin: 0;
