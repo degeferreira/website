@@ -14,8 +14,8 @@ Primary language: en
 - Writings: https://degeferreira.me/blog/ — Longer essays and posts.
 - Microposts: https://degeferreira.me/microposts/ — Short notes and quick updates.
 - In the Media: https://degeferreira.me/media/ — Interviews, mentions, and public appearances.
-- Media Kit: https://degeferreira.me/photos/ — A visual notebook of photos and captions.
 - Readings: https://degeferreira.me/books/ — Books I am reading and have read.
+- Media Kit: https://degeferreira.me/photos/ — A visual notebook of photos and captions.
 
 
 - Tools: https://degeferreira.me/tools/

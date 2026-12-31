@@ -14,8 +14,8 @@ Primary language: pt-br
 - Escritos: https://degeferreira.me/pt-br/blog/ — Textos longos e ensaios.
 - Microposts: https://degeferreira.me/pt-br/microposts/ — Notas curtas e atualizações rápidas.
 - Na mídia: https://degeferreira.me/pt-br/media/ — Entrevistas, menções e aparições públicas.
-- Kit de mídia: https://degeferreira.me/pt-br/photos/ — Um caderno visual de fotos e legendas.
 - Leituras: https://degeferreira.me/pt-br/books/ — Livros que estou lendo e já li.
+- Kit de mídia: https://degeferreira.me/pt-br/photos/ — Um caderno visual de fotos e legendas.
 
 
 - Tools: https://degeferreira.me/pt-br/tools/

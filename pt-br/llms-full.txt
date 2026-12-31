@@ -19,13 +19,13 @@ Description: Notas curtas e atualizações rápidas.
 URL: https://degeferreira.me/pt-br/media/
 Description: Entrevistas, menções e aparições públicas.
 
-### Kit de mídia
-URL: https://degeferreira.me/pt-br/photos/
-Description: Um caderno visual de fotos e legendas.
-
 ### Leituras
 URL: https://degeferreira.me/pt-br/books/
 Description: Livros que estou lendo e já li.
+
+### Kit de mídia
+URL: https://degeferreira.me/pt-br/photos/
+Description: Um caderno visual de fotos e legendas.
 
 ### Ferramentas
 URL: https://degeferreira.me/pt-br/tools/
@@ -115,7 +115,7 @@ Summary:
 URL: https://degeferreira.me/pt-br/books/o-incolor-tsukuru-tazaki-e-seus-anos-de-peregrinacao/
 Language: pt-br
 Section: books
-
+Published: 2026-07-13
 
 
 Summary: Por enquanto estou gostando bastante, principalmente porque ressoa nessa parte da vida em que nos afastamos muito dos nossos amigos, e por desejarmos que eles estejam próximos. E também porque perdi um amigo que amo muito, mas deixamos de nos falar.

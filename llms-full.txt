@@ -19,13 +19,13 @@ Description: Short notes and quick updates.
 URL: https://degeferreira.me/media/
 Description: Interviews, mentions, and public appearances.
 
-### Media Kit
-URL: https://degeferreira.me/photos/
-Description: A visual notebook of photos and captions.
-
 ### Readings
 URL: https://degeferreira.me/books/
 Description: Books I am reading and have read.
+
+### Media Kit
+URL: https://degeferreira.me/photos/
+Description: A visual notebook of photos and captions.
 
 ### Tools
 URL: https://degeferreira.me/tools/
@@ -115,7 +115,7 @@ Summary:
 URL: https://degeferreira.me/books/o-incolor-tsukuru-tazaki-e-seus-anos-de-peregrinacao/
 Language: en
 Section: books
-
+Published: 2026-07-13
 
 
 Summary: So far, I’m enjoying it a lot, mainly because it resonates with this stage of life, when we grow so distant from our friends and wish they were still close. Also because I lost a friend I love very much—we stopped speaking.
