@@ -1196,7 +1196,7 @@ picture.profile-illustration > img { border-radius: 0; }
 }
 .updates-feed__item h4 {
   font-size: 1.2rem;
-  line-height: 1.55;
+  line-height: 1.875rem;
   margin: 0;
 }
 .updates-feed__row .e-content.prose { margin: 0; }
@@ -1225,14 +1225,17 @@ picture.profile-illustration > img { border-radius: 0; }
 
 #main-content .updates-feed__item--compact-note .e-content.prose {
   --prose-font-size: 16.5px;
-  line-height: 1.5;
+  line-height: 1.875rem;
   color: var(--site-muted);
-  border-inline-start: 2px solid var(--v3-rule);
-  padding-inline-start: .75rem;
   margin-inline-end: auto;
+  position: relative;
 }
-.updates-feed__item--compact-note .updates-feed__date time {
-  font-size: .75rem;
+.updates-feed__item--compact-note .e-content::before {
+  content: "";
+  position: absolute;
+  inset-block: .3rem;
+  inset-inline-start: -.75rem;
+  border-inline-start: 2px solid var(--v3-rule);
 }
 .updates-feed__item:not(.updates-feed__item--compact-note) h4 a {
   text-decoration: underline;

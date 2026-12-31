@@ -1,6 +1,6 @@
 +++
 title = "Colorless Tsukuru Tazaki and His Years of Pilgrimage"
-date = ""
+date = 2026-07-13T13:09:31-03:00
 draft = false
 description = ""
 tags = []

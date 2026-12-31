@@ -1,5 +1,6 @@
 +++
 title = "O incolor Tsukuru Tazaki e seus anos de peregrinação"
+date = 2026-07-13T13:09:31-03:00
 author = "Haruki Murakami"
 cover = "o-incolor-tsukuru-tazaki-e-seus-anos-de-peregrinacao.jpg"
 status = "reading"
