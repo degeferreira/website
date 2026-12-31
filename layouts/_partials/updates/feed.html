@@ -3,7 +3,6 @@
 {{- $hidden := where (where $pages "Section" "photos") "Params.show_in_updates" false -}}
 {{- $pages = complement $hidden $pages -}}
 {{- $dated := where $pages "Date.Year" "gt" 1 -}}
-{{- $undated := complement $dated $pages -}}
 {{- $years := $dated.GroupByDate "2006" "desc" -}}
 {{- $pt := eq .Language.Lang "pt-br" -}}
 <div class="updates-feed h-feed">
@@ -16,21 +15,15 @@
           <a href="#ano-{{ .Key }}" {{ if eq .Key $year }}aria-current="page"{{ end }}>{{ .Key }}</a>
         {{ end }}
       </nav>
+      {{ else }}
+        <p class="updates-years">{{ $year }}</p>
       {{ end }}
       {{ range .Pages.GroupByDate "2006-01" "desc" }}
         {{ $date := (index .Pages 0).Date }}
-        <h3 class="updates-month"><span>{{ $year }}</span> <span>{{ $date | time.Format "January" }}</span></h3>
+        <h3 class="updates-month">{{ $date | time.Format "January" }}</h3>
         {{ range .Pages.ByDate.Reverse }}
           {{ partial "updates/item.html" (dict "page" . "home" $.IsHome) }}
         {{ end }}
-      {{ end }}
-    </section>
-  {{ end }}
-  {{ with $undated }}
-    <section class="updates-undated">
-      <h3 class="updates-month">{{ cond $pt "Sem data" "Undated" }}</h3>
-      {{ range . }}
-        {{ partial "updates/item.html" (dict "page" . "home" $.IsHome) }}
       {{ end }}
     </section>
   {{ end }}

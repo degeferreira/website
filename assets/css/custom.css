@@ -1151,8 +1151,6 @@ picture.profile-illustration > img { border-radius: 0; }
 }
 .updates-years a[aria-current] { font-weight: 600; text-decoration: underline; }
 .updates-month {
-  display: flex;
-  justify-content: space-between;
   margin: 1.65rem 0 .45rem;
   font-family: "Alegreya", "IBM Plex Serif", serif;
   font-size: 1.2rem;
@@ -1160,7 +1158,8 @@ picture.profile-illustration > img { border-radius: 0; }
   font-variant-caps: small-caps;
   letter-spacing: .04em;
 }
-.updates-month span::first-letter { text-transform: uppercase; }
+.updates-month::first-letter { text-transform: uppercase; }
+p.updates-years { color: var(--site-muted); }
 .updates-year:not(:first-child),
 .updates-feed:has(.updates-year:target) .updates-year:not(:target) {
   display: none;
