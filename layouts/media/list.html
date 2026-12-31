@@ -1,11 +1,32 @@
-{{- $target := printf "%s#in-the-media" (.Site.GetPage "/about").Permalink -}}
-<!doctype html>
-<html lang="{{ .Language.LanguageCode }}">
-  <head>
-    <meta charset="utf-8">
-    <title>{{ .Title }}</title>
-    <link rel="canonical" href="{{ $target }}">
-    <meta http-equiv="refresh" content="0; url={{ $target }}">
-  </head>
-  <body><a href="{{ $target }}">{{ .Title }}</a></body>
-</html>
+{{ define "main" }}
+  {{ $items := slice }}
+  {{ range where .Site.RegularPages "Section" "media" }}
+    {{ $date := .Date }}
+    {{ $slug := .Slug | default .File.ContentBaseName }}
+    {{ with index site.Data.media_publication_dates $slug }}
+      {{ with (try (time.AsTime .)).Value }}{{ $date = . }}{{ end }}
+    {{ end }}
+    {{ $items = $items | append (dict "page" . "date" $date) }}
+  {{ end }}
+  <section class="media-list">
+    <h1 class="mt-0 text-4xl">{{ .Title }}</h1>
+    <div class="prose">{{ .Content | emojify }}</div>
+    <ul>
+      {{ range sort $items "date" "desc" }}
+        {{ $page := .page }}
+        <li>
+          {{ with $page.Params.image | default $page.Params.external_image }}
+            <img src="{{ partial "media/image-url.html" (dict "page" $page "image" .) }}" alt="" width="72" height="54" loading="lazy" />
+          {{ end }}
+          <div class="media-list__body">
+            <a class="media-list__title" href="{{ $page.Params.external_url | default $page.RelPermalink }}">{{ $page.Title }}</a>
+            <div class="media-list__details">
+              {{ with $page.Params.outlet }}<span>{{ . }}</span>{{ end }}
+              {{ if gt .date.Year 1 }}<time datetime="{{ .date.Format "2006-01-02" }}">{{ .date | time.Format ":date_medium" }}</time>{{ end }}
+            </div>
+          </div>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}

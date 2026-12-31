@@ -29,6 +29,11 @@
   pageRef = "tools"
 
 [[main]]
+  name = "In the Media"
+  weight = 65
+  pageRef = "media"
+
+[[main]]
   name = "Tags"
   weight = 70
   pageRef = "tags"
