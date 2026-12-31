@@ -1,14 +1,23 @@
-{{ partial "newsletter/test-banner.html" . }}
-<header class="py-6 font-semibold text-neutral-900 dark:text-neutral sm:py-10 print:hidden">
+{{ $reading := and .IsPage (eq .Section "blog") }}
+{{ if not $reading }}{{ partial "newsletter/test-banner.html" . }}{{ end }}
+<header class="{{ if $reading }}reading-header {{ end }}py-6 font-semibold text-neutral-900 dark:text-neutral sm:py-10 print:hidden">
   <nav class="site-navigation flex items-start justify-between sm:items-center">
     {{/* Site logo/title */}}
     <div class="flex flex-row items-center">
-      {{ partial "logo.html" . }}
+      {{ if $reading }}
+        <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.author.name }}</a>
+      {{ else }}
+        {{ partial "logo.html" . }}
+      {{ end }}
     </div>
-    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu site-menu-controls"
-      aria-label="{{ if eq .Language.Lang "pt-br" }}Abrir menu{{ else }}Open menu{{ end }}">
-      <span class="mobile-menu-open-icon">{{ partial "icon.html" "bars" }}</span>
-      <span class="mobile-menu-close-icon">{{ partial "icon.html" "xmark" }}</span>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu site-menu-controls">
+      {{ if $reading }}
+        Menu
+      {{ else }}
+        <span class="sr-only">{{ if eq .Language.Lang "pt-br" }}Abrir menu{{ else }}Open menu{{ end }}</span>
+        <span class="mobile-menu-open-icon">{{ partial "icon.html" "bars" }}</span>
+        <span class="mobile-menu-close-icon">{{ partial "icon.html" "xmark" }}</span>
+      {{ end }}
     </button>
     {{/* Main menu */}}
     {{ if or .Site.Menus.main (.Site.Params.enableSearch | default false) }}

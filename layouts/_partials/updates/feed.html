@@ -1,77 +1,35 @@
 {{- $sections := slice "blog" "microposts" "photos" "books" "media" -}}
-{{- $context := .context | default . -}}
-{{- $pages := where $context.Site.RegularPages "Lang" $context.Site.Language.Lang -}}
-{{- $pages = where $pages "Section" "in" $sections -}}
-{{- $limit := .limit | default 0 -}}
-{{- $pages = sort $pages "Date" "desc" -}}
-{{- $visible := slice -}}
-{{- range $pages -}}
-  {{- if or (ne .Section "photos") (ne .Params.show_in_updates false) -}}
-    {{- $visible = $visible | append . -}}
-  {{- end -}}
-{{- end -}}
-{{- $pages = $visible -}}
-{{- if .paginate -}}
-  {{- $paginator := $context.Paginate $pages $limit -}}
-  {{- $pages = $paginator.Pages -}}
-{{- else if gt $limit 0 -}}
-  {{- $pages = first $limit $pages -}}
-{{- end -}}
-<section class="updates-feed h-feed mt-8 max-w-prose">
-  {{ range $pages }}
-    {{ if or (ne .Section "photos") (.Params.show_in_updates | default true) }}
-      {{ $page := . }}
-      {{ $title := .Title }}
-      {{ $displayTitle := $title }}
-      {{ $link := .Permalink }}
-      {{ $isMicro := or (eq .Section "microposts") (eq .Params.post_kind "micropost") }}
-      {{ $hasRealDate := gt .Date.Year 1 }}
-      {{ if and (eq .Section "books") (eq .Params.status "reading") }}
-        {{ $displayTitle = printf "%s: %s" (cond (eq .Site.Language.Lang "pt-br") "Lendo agora" "Reading now") $title }}
-      {{ end }}
-      {{ if eq .Section "media" }}
-        {{ $link = .Params.external_url | default .Permalink }}
-        {{ with .Params.outlet }}
-          {{ $displayTitle = printf "%s: %s" . $title }}
+{{- $pages := where .Site.RegularPages "Section" "in" $sections -}}
+{{- $hidden := where (where $pages "Section" "photos") "Params.show_in_updates" false -}}
+{{- $pages = complement $hidden $pages -}}
+{{- $dated := where $pages "Date.Year" "gt" 1 -}}
+{{- $undated := complement $dated $pages -}}
+{{- $years := $dated.GroupByDate "2006" "desc" -}}
+{{- $pt := eq .Language.Lang "pt-br" -}}
+<div class="updates-feed h-feed">
+  {{ range $years }}
+    {{ $year := .Key }}
+    <section class="updates-year" id="ano-{{ $year }}">
+      <nav class="updates-years" aria-label="{{ cond $pt "Atualizações por ano" "Updates by year" }}">
+        {{ range $years }}
+          <a href="#ano-{{ .Key }}" {{ if eq .Key $year }}aria-current="page"{{ end }}>{{ .Key }}</a>
+        {{ end }}
+      </nav>
+      {{ range .Pages.GroupByDate "2006-01" "desc" }}
+        {{ $date := (index .Pages 0).Date }}
+        <h3 class="updates-month">{{ $date | time.Format "January" }}{{ if $pt }} de{{ end }} {{ $year }}</h3>
+        {{ range .Pages.ByDate.Reverse }}
+          {{ partial "updates/item.html" . }}
         {{ end }}
       {{ end }}
-      <article class="h-entry updates-feed__item updates-feed__item--{{ .Section }}{{ if $isMicro }} updates-feed__item--compact-note{{ end }}">
-        {{ if $hasRealDate }}
-          <a class="u-url updates-feed__date" href="{{ .Permalink }}">
-            <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format ":date_medium" }}</time>
-          </a>
-        {{ else }}
-          <a class="u-url" href="{{ .Permalink }}" hidden></a>
-        {{ end }}
-        <div class="updates-feed__body">
-        {{ if not $isMicro }}
-          <h2 class="p-name"><a href="{{ $link }}">{{ $displayTitle }}</a></h2>
-        {{ else }}
-          <span class="p-name" hidden>{{ .Plain | truncate 120 }}</span>
-        {{ end }}
-        {{ with (.Params.image | default .Params.external_image) }}
-          {{ $src := partial "media/feed-image.html" (dict "page" $page "image" .) }}
-          <a href="{{ $link }}"><img class="u-photo updates-feed__image" src="{{ $src }}" alt="{{ $page.Params.caption | default $page.Params.photo_caption | default $title }}" loading="lazy" /></a>
-        {{ else }}
-          {{ with .Params.cover }}
-            {{ $src := partial "media/feed-image.html" (dict "page" $page "image" .) }}
-            <a href="{{ $link }}"><img class="u-photo updates-feed__image" src="{{ $src }}" alt="{{ $title }}" loading="lazy" /></a>
-          {{ end }}
-        {{ end }}
-        {{ with (.Params.caption | default .Params.photo_caption) }}
-          <p class="updates-feed__caption">{{ . }}</p>
-        {{ end }}
-        <div class="e-content prose dark:prose-invert">
-          {{ if $isMicro }}
-            {{ .Content | emojify }}
-          {{ else if in (slice "photos" "media") .Section }}
-            {{ with .Content }}{{ . | emojify }}{{ end }}
-          {{ else }}
-            {{ with .Description }}<p>{{ . }}</p>{{ else }}{{ .Summary | emojify }}{{ end }}
-          {{ end }}
-        </div>
-        </div>
-      </article>
-    {{ end }}
+    </section>
   {{ end }}
-</section>
+  {{ with $undated }}
+    <section class="updates-undated">
+      <h3 class="updates-month">{{ cond $pt "Sem data" "Undated" }}</h3>
+      {{ range . }}
+        {{ partial "updates/item.html" . }}
+      {{ end }}
+    </section>
+  {{ end }}
+</div>
