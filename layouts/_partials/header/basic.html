@@ -1,7 +1,7 @@
 {{ if .IsHome }}
   {{ partial "newsletter/test-banner.html" . }}
 {{ else }}
-  <header class="compact-header print:hidden{{ if and .IsPage (eq .Section "blog") }} reading-header{{ end }}">
+  <header class="print:hidden{{ if and .IsPage (eq .Section "blog") }} reading-header{{ end }}">
     {{ partial "header/navigation.html" . }}
   </header>
 {{ end }}
