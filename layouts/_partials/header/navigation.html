@@ -22,8 +22,8 @@
   {{ else }}
     <a class="site-signature" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.author.name }}</a>
   {{ end }}
-  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu site-menu-controls">Menu</button>
-    {{/* Main menu */}}
+  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu-panel">Menu</button>
+  <div id="site-menu-panel">
     {{ if or .Site.Menus.main (.Site.Params.enableSearch | default false) }}
       <ul id="site-main-menu" class="list-none">
         {{ if .Site.Menus.main }}
@@ -105,4 +105,5 @@
       {{ end }}
       {{ partial "translations.html" . }}
     </div>
+  </div>
 </nav>
