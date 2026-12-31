@@ -10,16 +10,18 @@
   {{ range $years }}
     {{ $year := .Key }}
     <section class="updates-year" id="ano-{{ $year }}">
+      {{ if gt (len $years) 1 }}
       <nav class="updates-years" aria-label="{{ cond $pt "Atualizações por ano" "Updates by year" }}">
         {{ range $years }}
           <a href="#ano-{{ .Key }}" {{ if eq .Key $year }}aria-current="page"{{ end }}>{{ .Key }}</a>
         {{ end }}
       </nav>
+      {{ end }}
       {{ range .Pages.GroupByDate "2006-01" "desc" }}
         {{ $date := (index .Pages 0).Date }}
-        <h3 class="updates-month">{{ $date | time.Format "January" }}{{ if $pt }} de{{ end }} {{ $year }}</h3>
+        <h3 class="updates-month"><span>{{ $year }}</span> <span>{{ $date | time.Format "January" }}</span></h3>
         {{ range .Pages.ByDate.Reverse }}
-          {{ partial "updates/item.html" . }}
+          {{ partial "updates/item.html" (dict "page" . "home" $.IsHome) }}
         {{ end }}
       {{ end }}
     </section>
@@ -28,7 +30,7 @@
     <section class="updates-undated">
       <h3 class="updates-month">{{ cond $pt "Sem data" "Undated" }}</h3>
       {{ range . }}
-        {{ partial "updates/item.html" . }}
+        {{ partial "updates/item.html" (dict "page" . "home" $.IsHome) }}
       {{ end }}
     </section>
   {{ end }}

@@ -1,3 +1,5 @@
+{{ $home := .home }}
+{{ with .page }}
 {{ $page := . }}
 {{ $title := .Title }}
 {{ $displayTitle := $title }}
@@ -14,39 +16,48 @@
   {{ end }}
 {{ end }}
 <article class="h-entry updates-feed__item updates-feed__item--{{ .Section }}{{ if $isMicro }} updates-feed__item--compact-note{{ end }}">
-  {{ if $hasRealDate }}
-    <a class="u-url updates-feed__date" aria-label="{{ .Date | time.Format ":date_medium" }}" href="{{ .Permalink }}">
-      <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "02" }}</time>
-    </a>
-  {{ else }}
-    <a class="u-url" href="{{ .Permalink }}" hidden></a>
-  {{ end }}
-  <div class="updates-feed__body">
-  {{ if not $isMicro }}
-    <h4 class="p-name"><a href="{{ $link }}">{{ $displayTitle }}</a></h4>
-  {{ else }}
-    <span class="p-name" hidden>{{ .Plain | truncate 120 }}</span>
-  {{ end }}
-  {{ with (.Params.image | default .Params.external_image) }}
-    {{ $src := partial "media/feed-image.html" (dict "page" $page "image" .) }}
-    <a href="{{ $link }}"><img class="u-photo updates-feed__image" src="{{ $src }}" alt="{{ $page.Params.caption | default $page.Params.photo_caption | default $title }}" loading="lazy" /></a>
-  {{ else }}
-    {{ with .Params.cover }}
-      {{ $src := partial "media/feed-image.html" (dict "page" $page "image" .) }}
-      <a href="{{ $link }}"><img class="u-photo updates-feed__image" src="{{ $src }}" alt="{{ $title }}" loading="lazy" /></a>
-    {{ end }}
-  {{ end }}
-  {{ with (.Params.caption | default .Params.photo_caption) }}
-    <p class="updates-feed__caption">{{ . }}</p>
-  {{ end }}
-  <div class="e-content prose dark:prose-invert">
-    {{ if $isMicro }}
-      {{ .Content | emojify }}
-    {{ else if in (slice "photos" "media") .Section }}
-      {{ with .Content }}{{ . | emojify }}{{ end }}
+  <div class="updates-feed__row">
+    {{ if not $isMicro }}
+      <h4 class="p-name"><a href="{{ $link }}">{{ $displayTitle }}</a></h4>
     {{ else }}
-      {{ with .Description }}<p>{{ . }}</p>{{ else }}{{ .Summary | emojify }}{{ end }}
+      <span class="p-name" hidden>{{ .Plain | truncate 120 }}</span>
+      <div class="e-content prose dark:prose-invert">{{ .Content | emojify }}</div>
+    {{ end }}
+    {{ if $hasRealDate }}<span class="updates-feed__leader" aria-hidden="true"></span>{{ end }}
+    {{ if $hasRealDate }}
+      <a class="u-url updates-feed__date" aria-label="{{ .Date | time.Format ":date_medium" }}" href="{{ .Permalink }}">
+        <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Day }}</time>
+      </a>
+    {{ else }}
+      <a class="u-url" href="{{ .Permalink }}" hidden></a>
     {{ end }}
   </div>
-  </div>
+  {{ if or (not $home) (eq .Section "photos") }}
+    <div class="updates-feed__body">
+      {{ if not $home }}
+        {{ with (.Params.image | default .Params.external_image) }}
+          {{ $src := partial "media/feed-image.html" (dict "page" $page "image" .) }}
+          <a href="{{ $link }}"><img class="u-photo updates-feed__image" src="{{ $src }}" alt="{{ $page.Params.caption | default $page.Params.photo_caption | default $title }}" loading="lazy" /></a>
+        {{ else }}
+          {{ with .Params.cover }}
+            {{ $src := partial "media/feed-image.html" (dict "page" $page "image" .) }}
+            <a href="{{ $link }}"><img class="u-photo updates-feed__image" src="{{ $src }}" alt="{{ $title }}" loading="lazy" /></a>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ with (.Params.caption | default .Params.photo_caption) }}
+        <p class="updates-feed__caption">{{ . }}</p>
+      {{ end }}
+      {{ if not $isMicro }}
+        <div class="e-content prose dark:prose-invert">
+          {{ if in (slice "photos" "media") .Section }}
+            {{ with .Content }}{{ . | emojify }}{{ end }}
+          {{ else }}
+            {{ with .Description }}<p>{{ . }}</p>{{ else }}{{ .Summary | emojify }}{{ end }}
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+  {{ end }}
 </article>
+{{ end }}
