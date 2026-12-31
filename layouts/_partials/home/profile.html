@@ -9,6 +9,6 @@
   {{ with $settings.translation_notice }}<p class="translation-notice">{{ . }}</p>{{ end }}
 </article>
 <section class="home-updates">
-  <h2 class="mt-8 text-2xl font-extrabold">{{ $settings.updates_heading | default (cond (eq .Site.Language.Lang "pt-br") "Atualizações" "Updates") }}</h2>
+  <h2>{{ $settings.updates_heading | default (cond (eq .Site.Language.Lang "pt-br") "Atualizações" "Updates") }}</h2>
   {{ partial "updates/feed.html" . }}
 </section>

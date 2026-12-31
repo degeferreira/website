@@ -10,10 +10,12 @@
     {{ $year := .Key }}
     <section class="updates-year" id="ano-{{ $year }}">
       <nav class="updates-years" aria-label="{{ cond $pt "Atualizações por ano" "Updates by year" }}">
+        {{ if $.IsHome }}<span aria-hidden="true">(</span>{{ end }}
         {{ range $index, $entry := $years }}
           {{ if $index }}<span aria-hidden="true">|</span>{{ end }}
           <a href="#ano-{{ $entry.Key }}" {{ if eq $entry.Key $year }}aria-current="page"{{ end }}>{{ $entry.Key }}</a>
         {{ end }}
+        {{ if $.IsHome }}<span aria-hidden="true">)</span>{{ end }}
       </nav>
       {{ range .Pages.GroupByDate "2006-01" "desc" }}
         {{ $date := (index .Pages 0).Date }}
