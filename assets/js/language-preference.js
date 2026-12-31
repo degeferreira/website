@@ -1,11 +1,10 @@
 (() => {
   const key = "site-language";
   const homes = { en: "/", pt: "/pt-br/" };
-  const languageOf = (path) => path.startsWith(homes.pt) ? "pt" : "en";
   let saved;
   try { saved = localStorage.getItem(key); } catch (_) {}
 
-  if (location.pathname === homes.en) {
+  if (location.pathname === homes.en && new URLSearchParams(location.search).get("lang") !== "en") {
     const preferred = (navigator.languages || [navigator.language])[0] || "en";
     const language = saved === "pt" || saved === "en"
       ? saved : preferred.toLowerCase().startsWith("pt") ? "pt" : "en";
@@ -14,14 +13,17 @@
     }
   }
 
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-    if (!link || !link.closest("header")) return;
-    const url = new URL(link.href, location.href);
-    if (url.origin !== location.origin) return;
-    // Only language-switch links match a translated version of this page.
-    const alternates = [...document.querySelectorAll('link[rel="alternate"][hreflang]:not([hreflang="x-default"])')];
-    if (!alternates.some((alternate) => alternate.href === url.href)) return;
-    try { localStorage.setItem(key, languageOf(url.pathname)); } catch (_) {}
-  });
+  for (const link of document.querySelectorAll(".header-theme-locale a[hreflang]")) {
+    const language = link.hreflang.split("-")[0];
+    link.addEventListener("click", () => {
+      try {
+        localStorage.setItem(key, language);
+      } catch (_) {
+        // Keep the explicit choice when the browser blocks storage.
+        if (language === "en" && link.pathname === homes.en) {
+          link.search = "?lang=en";
+        }
+      }
+    });
+  }
 })();

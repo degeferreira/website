@@ -58,19 +58,26 @@ html {
   justify-content: center;
   gap: 1.15rem;
   margin: 0;
-  font-size: calc(clamp(.875rem, 1.5cqw, 1.0625rem) + 1pt);
+  font-size: calc(clamp(.875rem, 1.4cqw, 1.0625rem) + 1pt);
 }
 
 .banner-summary, .banner-detail { display: none; }
-@container (min-width: 680px) and (width < 1120px) {
+@container (min-width: 680px) and (width < 910px) {
   .banner-summary { display: inline; }
 }
-@container (min-width: 1120px) {
+@container (min-width: 910px) {
   .banner-detail { display: inline; }
 }
 
 @media (min-width: 1024px) {
-  .newsletter-test-banner { margin-inline: -5rem; }
+  .newsletter-test-banner {
+    margin-inline: -8rem;
+    padding-inline: .5rem 2.75rem;
+  }
+}
+
+@container (min-width: 910px) and (width < 1000px) {
+  .newsletter-test-banner p { gap: .5rem; }
 }
 
 @media (max-width: 480px) {
