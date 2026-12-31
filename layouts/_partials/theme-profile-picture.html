@@ -1,14 +1,21 @@
 {{ $variant := site.Params.illustrationVariant | default "" }}
-{{ $v3Image := resources.Get (printf "img/profile-v3-%s.webp" $variant) }}
-{{ if and $v3Image (eq (path.Base .img.Name) "profile.webp") }}
-  {{ partial "picture.html" (merge . (dict "img" $v3Image "class" (printf "%s profile-illustration--v3" .class))) }}
-{{ else }}
-{{ $dark := resources.Get "img/profile-dark.webp" }}
-{{ if and $dark (eq (path.Base .img.Name) "profile.webp") }}
-  {{ partial "picture.html" (merge . (dict "class" (printf "%s theme-profile--light" .class))) }}
-  {{ partial "picture.html" (merge . (dict "img" $dark "lazy" false "class" (printf "%s theme-profile--dark" .class))) }}
+{{ $light := .img }}
+{{ $dark := false }}
+{{ $invert := false }}
+{{ if eq (path.Base .img.Name) "profile.webp" }}
+  {{ with resources.Get (printf "img/profile-v3-%s.webp" $variant) }}
+    {{ $light = . }}
+    {{ $dark = resources.Get (printf "img/profile-v3-%s-dark.webp" $variant) }}
+    {{ $invert = not $dark }}
+  {{ else }}
+    {{ $dark = resources.Get "img/profile-dark.webp" }}
+  {{ end }}
+{{ end }}
+{{ if $dark }}
+  {{ partial "picture.html" (merge . (dict "img" $light "class" (printf "%s theme-profile--light" .class))) }}
+  {{ partial "picture.html" (merge . (dict "img" $dark "class" (printf "%s theme-profile--dark" .class))) }}
+{{ else if $invert }}
+  {{ partial "picture.html" (merge . (dict "img" $light "class" (printf "%s profile-illustration--v3" .class))) }}
 {{ else }}
   {{ partial "picture.html" . }}
-{{ end }}
-
 {{ end }}

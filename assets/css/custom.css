@@ -369,6 +369,11 @@ body > header.compact-header {
   display: flex;
   gap: 1.25rem;
 }
+.home-links a,
+.home-navigation .mobile-menu-toggle,
+.profile-links a {
+  transition: none;
+}
 .home-navigation #site-menu-panel { inset-block-start: calc(100% - 1.25rem); }
 @media (max-width: 767px) {
   .home-navigation, .home-links { column-gap: .75rem; }
