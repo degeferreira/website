@@ -2,6 +2,10 @@
   const button = document.querySelector('.mobile-menu-toggle');
   const nav = document.querySelector('.site-navigation');
   if (!button || !nav) return;
+  const entries = nav.querySelectorAll('#site-main-menu li, .header-navigation-controls');
+  entries.forEach((entry, index) => {
+    entry.style.setProperty('--menu-delay', `${index * 24}ms`);
+  });
   const setOpen = (open) => {
     button.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('mobile-menu-expanded', open);

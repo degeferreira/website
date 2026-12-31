@@ -29,6 +29,11 @@
   pageRef = "tools"
 
 [[main]]
+  name = "Tags"
+  weight = 70
+  pageRef = "tags"
+
+[[main]]
   name = "Sobre"
   weight = 90
   pageRef = "about"

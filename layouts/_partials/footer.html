@@ -1,0 +1,13 @@
+<footer class="site-footer py-10 print:hidden">
+  <p>
+    <span class="copyleft" role="img" aria-label="Copyleft">©</span>
+    {{ .Site.Params.author.name }}
+  </p>
+  <p>
+    {{ if eq .Language.Lang "pt-br" }}
+      Este site faz parte da <a href="https://indieweb.org/" rel="indieweb">IndieWeb</a>, aceita <a href="https://indieweb.org/Webmention">Webmentions</a> e é movido por Hugo.
+    {{ else }}
+      This site is part of the <a href="https://indieweb.org/" rel="indieweb">IndieWeb</a>, accepts <a href="https://indieweb.org/Webmention">Webmentions</a> and is powered by Hugo.
+    {{ end }}
+  </p>
+</footer>
