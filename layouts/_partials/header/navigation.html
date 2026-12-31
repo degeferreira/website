@@ -11,7 +11,6 @@
           </span>
         {{ else }}{{ $name }}{{ end }}
       </h1>
-      {{ partialCached "reform/profile-links.html" "home" .Site.Language.Lang "home" }}
     </div>
     <div class="home-links">
       {{ range .Site.Menus.main }}
@@ -23,18 +22,16 @@
   {{ else }}
     <a class="site-signature" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.author.name }}</a>
   {{ end }}
-  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu site-menu-controls{{ if .IsHome }} home-portrait{{ end }}" aria-label="Menu">
-    <span class="menu-bars" aria-hidden="true"></span>
-  </button>
+  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-menu site-menu-controls">Menu</button>
     {{/* Main menu */}}
     {{ if or .Site.Menus.main (.Site.Params.enableSearch | default false) }}
       <ul id="site-main-menu" class="list-none">
         {{ if .Site.Menus.main }}
           {{ range .Site.Menus.main }}
-            {{ if in (slice "locale" "search") .Params.action }}
+            {{ if or (in (slice "locale" "search") .Params.action) (and $.IsHome (in (slice "blog" "about") .PageRef)) }}
               {{ continue }}
             {{ end }}
-            <li class="group{{ if and $.IsHome (in (slice "blog" "about") .PageRef) }} home-primary-link{{ end }}">
+            <li class="group">
               {{ if eq .Params.action "appearance" }}
                 {{ $.Scratch.Add "switchCount" 1 }}
                 <button
@@ -108,9 +105,4 @@
       {{ end }}
       {{ partial "translations.html" . }}
     </div>
-  {{ if .IsHome }}
-    <div id="home-portrait">
-      {{ partial "header/portrait.html" . }}
-    </div>
-  {{ end }}
 </nav>
