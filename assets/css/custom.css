@@ -39,12 +39,12 @@ html {
 
 .newsletter-test-banner {
   position: relative;
+  container-type: inline-size;
   padding: .4rem 2.75rem;
   background: var(--banner-background);
   color: white;
   box-shadow: 0 0 0 100vmax var(--banner-background);
   clip-path: inset(0 -100vmax);
-  font-size: 1.125rem;
   line-height: 1.4;
   text-align: center;
 }
@@ -58,15 +58,30 @@ html {
   justify-content: center;
   gap: .5rem;
   margin: 0;
+  font-size: clamp(.875rem, 1.5cqw, 1.0625rem);
+}
+
+.banner-summary, .banner-detail { display: none; }
+@container (min-width: 680px) and (max-width: 909px) {
+  .banner-summary { display: inline; }
+}
+@container (min-width: 910px) {
+  .banner-detail { display: inline; }
+}
+
+@media (min-width: 1024px) {
+  .newsletter-test-banner { margin-inline: -5rem; }
 }
 
 @media (max-width: 480px) {
   .newsletter-test-banner {
     margin-inline: -1.5rem;
-    font-size: clamp(.8125rem, 4.15vw, 1.0625rem);
     padding-inline: .5rem 2.75rem;
   }
-  .newsletter-test-banner p { gap: .25rem; }
+  .newsletter-test-banner p {
+    gap: .25rem;
+    font-size: clamp(.75rem, 4.35cqw, 1rem);
+  }
 }
 
 .newsletter-test-banner a {
@@ -1163,16 +1178,6 @@ footer { border-radius: 0; }
 
 .profile-links--about .icon {
   padding-inline: 0;
-}
-
-.profile-link-mark {
-  display: block;
-  width: 1em;
-  height: 1em;
-  background-color: currentColor;
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: contain;
 }
 
 .profile-links a {

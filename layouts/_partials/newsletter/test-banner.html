@@ -2,9 +2,17 @@
 {{ if and .IsHome (or $links.newsletter $links.podcast) }}
 <aside class="newsletter-test-banner print:hidden" aria-label="{{ i18n "reform_banner" }}">
   <p>
-    {{ with $links.newsletter }}<a href="{{ . }}">{{ i18n "banner_newsletter" }}</a>{{ end }}
-    {{ if and $links.newsletter $links.podcast }}<span aria-hidden="true">·</span>{{ end }}
-    {{ with $links.podcast }}<a href="{{ . }}">{{ i18n "banner_podcast" }}</a>{{ end }}
+    {{ with $links.newsletter }}
+      <span>
+        <a href="{{ . }}">{{ i18n "banner_newsletter" }}</a><span class="banner-summary">: {{ i18n "banner_newsletter_summary" }}</span><span class="banner-detail">: {{ i18n "banner_newsletter_detail" }}</span>
+      </span>
+    {{ end }}
+    {{ if and $links.newsletter $links.podcast }}<span aria-hidden="true">|</span>{{ end }}
+    {{ with $links.podcast }}
+      <span>
+        <a href="{{ . }}">{{ i18n "banner_podcast" }}</a><span class="banner-summary">: {{ i18n "banner_podcast_summary" }}</span><span class="banner-detail">: {{ i18n "banner_podcast_detail" }}</span>
+      </span>
+    {{ end }}
   </p>
   <button type="button" class="newsletter-test-banner__close" aria-label="{{ i18n "reform_close_banner" }}" title="{{ i18n "reform_close_banner" }}"></button>
 </aside>

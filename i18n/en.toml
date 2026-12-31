@@ -8,13 +8,25 @@ other = "Email"
 other = "Newsletter"
 
 [banner_newsletter]
-other = "Read Tecnorama"
+other = "Get Tecnorama"
+
+[banner_newsletter_summary]
+other = "tech and society every two weeks"
+
+[banner_newsletter_detail]
+other = "tech and society news from Brazil and beyond every two weeks"
 
 [reform_podcast]
 other = "Podcast"
 
 [banner_podcast]
 other = "Listen to Desvios de Conduta"
+
+[banner_podcast_summary]
+other = "essays against the grain"
+
+[banner_podcast_detail]
+other = "unconventional takes on what’s gone wrong"
 
 [reform_scholar]
 other = "Google Scholar"

@@ -8,13 +8,25 @@ other = "E-mail"
 other = "Newsletter"
 
 [banner_newsletter]
-other = "Leia a Tecnorama"
+other = "Assine o Tecnorama"
+
+[banner_newsletter_summary]
+other = "tecnologia e sociedade a cada 15 dias"
+
+[banner_newsletter_detail]
+other = "tecnologia e sociedade no Brasil e no mundo, a cada 15 dias"
 
 [reform_podcast]
 other = "Podcast"
 
 [banner_podcast]
-other = "Ouça Desvios de Conduta"
+other = "Ouça o Desvios de Conduta"
+
+[banner_podcast_summary]
+other = "ensaios na contramão"
+
+[banner_podcast_detail]
+other = "ideias fora da linha sobre o que anda torto"
 
 [reform_scholar]
 other = "Google Acadêmico"
