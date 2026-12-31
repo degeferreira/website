@@ -1140,6 +1140,9 @@ picture.profile-illustration > img { border-radius: 0; }
   background: none;
   border-radius: 0;
 }
+.updates-feed__item--compact-note + .updates-feed__item--compact-note {
+  padding-block-start: 0;
+}
 .updates-feed, .home-updates { max-width: calc(65ch + 3rem); }
 .updates-years {
   display: flex;
