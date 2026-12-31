@@ -1268,11 +1268,14 @@ picture.profile-illustration > img { border-radius: 0; }
   inset-inline-start: -.75rem;
   border-inline-start: 2px solid var(--v3-rule);
 }
-.updates-feed__item:not(.updates-feed__item--compact-note) h4 a {
+.updates-feed__item h4 a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .18em;
   text-decoration-color: var(--v3-rule);
+}
+.home-updates .updates-feed a {
+  text-decoration: none;
 }
 
 /* Keep the heading reduction independent of the prose reduction. */
