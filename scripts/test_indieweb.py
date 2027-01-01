@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 import indieweb
 import social_collect_comments as comments
+import social_publish as social
 import translate_pt_to_en as translate
 from site_content import ContentItem
 
@@ -42,6 +43,18 @@ class IndieWebTests(unittest.TestCase):
                 indieweb.main()
                 send.assert_called_with(source, target, True)
                 self.assertEqual(json.loads(state.read_text()), {})
+
+    def test_native_like_resolves_syndicated_original(self):
+        url = "https://degeferreira.me/blog/original/"
+        post = ContentItem(Path("note.md"), "pt-BR", "microposts", "note", "https://degeferreira.me/note/", {
+            "interaction": "like", "interaction_url": url,
+        }, "")
+        state = {"original": {"permalink": url, "targets": {"mastodon": {"url": "https://example.org/@author/123"}}}}
+        with patch.dict("os.environ", {"MASTODON_INSTANCE": "https://example.org"}), patch.object(social, "request_form", return_value=({"id": "123"}, {})) as request:
+            result = social.native_interaction("mastodon", post, state)
+            self.assertEqual(result["action"], "like")
+            self.assertEqual(request.call_args.args[0], "https://example.org/api/v1/statuses/123/favourite")
+            self.assertIsNone(social.native_interaction("bluesky", post, state))
 
     def test_moderation_preserves_decision_but_rechecks_edits(self):
         queue = {}

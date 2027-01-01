@@ -172,10 +172,16 @@ def post_bluesky(text: str, identity: str = "", reply: dict | None = None) -> di
     return {"url": f"https://bsky.app/profile/{handle}/post/{rkey}", "uri": data["uri"], "cid": data.get("cid", "")}
 
 
-def native_interaction(service: str, item: Any) -> dict[str, str] | None:
+def native_interaction(service: str, item: Any, state: dict) -> dict[str, str] | None:
     """Use a native action only when the target belongs to the selected network."""
     kind = item.front_matter.get("interaction")
     url = item.front_matter.get("interaction_url", "")
+    for record in state.values():
+        if record.get("permalink") == url:
+            target = record.get("targets", {}).get(service, {})
+            if target.get("url"):
+                url = target["url"]
+            break
     parsed = urllib.parse.urlsplit(url)
     if not url or parsed.scheme != "https" or kind not in {"reply", "like", "repost"}:
         return None
@@ -402,7 +408,14 @@ def main() -> None:
                         required = ("uri", "cid") if service == "bluesky" else ("id",)
                         if not all(parent_target.get(key) and root_target.get(key) for key in required):
                             raise ValueError("Thread parent not published; refusing standalone reply")
-                native = native_interaction(service, item)
+                if service == "threads" and item.front_matter.get("interaction") == "reply":
+                    url = item.front_matter.get("interaction_url")
+                    parent = next((entry.get("targets", {}).get(service, {}) for entry in state.values()
+                                   if url and url in (entry.get("permalink"), entry.get("targets", {}).get(service, {}).get("url"))), {})
+                    if parent.get("id"):
+                        parent_target = parent
+                        message = clean_markdown(item.body)
+                native = native_interaction(service, item, state)
                 if native:
                     result = native
                 elif service == "threads":

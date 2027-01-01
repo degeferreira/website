@@ -58,7 +58,7 @@
 
   function render(items) {
     items.forEach((item) => {
-      if (item && item["wm-target"] === target && ["like-of", "repost-of"].includes(item["wm-property"])) {
+      if (item && !item["wm-private"] && item["wm-target"] === target && ["like-of", "repost-of"].includes(item["wm-property"])) {
         groupFor(item).items.push(item);
       }
     });

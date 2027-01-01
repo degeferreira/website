@@ -123,7 +123,7 @@ def webmention_replies(target: str) -> list[dict[str, str]]:
         query = urllib.parse.urlencode({"target": target, "per-page": 100, "page": page})
         result = get_json(f"https://webmention.io/api/mentions.jf2?{query}")
         for item in result.get("children", []):
-            if item.get("wm-target") != target or item.get("wm-property") in {"like-of", "repost-of"}:
+            if item.get("wm-private") or item.get("wm-target") != target or item.get("wm-property") in {"like-of", "repost-of"}:
                 continue
             body = (item.get("content") or {}).get("text")
             if body:
