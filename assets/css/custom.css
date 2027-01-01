@@ -1050,7 +1050,7 @@ picture.profile-illustration > img { border-radius: 0; }
   letter-spacing: .04em;
 }
 .updates-month::first-letter { text-transform: uppercase; }
-.updates-year:not(:first-child),
+.updates-year:not(:first-of-type),
 .updates-feed:has(.updates-year:target) .updates-year:not(:target) {
   display: none;
 }
