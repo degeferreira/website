@@ -5,7 +5,7 @@
     {{ partial "header/portrait.html" .context }}
     {{ partialCached "reform/profile-links.html" "home" site.Language.Lang "home" }}
   </div>
-  <a class="u-url sr-only" href="{{ site.Home.Permalink }}">{{ site.Home.Permalink }}</a>
+  <a class="u-url u-uid sr-only" href="{{ site.Home.Permalink }}">{{ site.Home.Permalink }}</a>
   {{ with $settings.headline | default site.Language.Params.Author.headline }}
     <h2 class="p-note home-profile__headline text-neutral-500 dark:text-neutral-400">
       {{ . | markdownify | emojify }}

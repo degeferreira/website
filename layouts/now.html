@@ -1,0 +1,18 @@
+{{ define "main" }}
+  {{ $pt := eq .Language.Lang "pt-br" }}
+  <article class="max-w-prose">
+    <h1 class="text-4xl font-extrabold">{{ .Title }}</h1>
+    <section class="prose dark:prose-invert">
+      <h2>{{ cond $pt "O que estou fazendo" "What I’m doing" }}</h2>
+      {{ .Content }}
+    </section>
+    {{ $books := where (where .Site.RegularPages "Section" "books") "Params.status" "reading" }}
+    {{ if $books }}
+      {{ partial "books/grid.html" (dict "title" (cond $pt "Lendo agora" "Reading now") "books" $books "current" true "lang" .Language.Lang) }}
+    {{ else }}
+      <h2>{{ cond $pt "Lendo agora" "Reading now" }}</h2>
+      <p>{{ cond $pt "Nenhuma leitura em andamento." "No books in progress." }}</p>
+    {{ end }}
+    <a href="{{ (.Site.GetPage "books").RelPermalink }}">{{ cond $pt "Todas as leituras" "All readings" }}</a>
+  </article>
+{{ end }}

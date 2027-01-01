@@ -3,6 +3,7 @@
 {{- range slice "email" "bluesky" "github" "instagram" "threads" "linkedin" "youtube" "letterboxd" "kofi" "myanimelist" "orcid" "researchgate" "mastodon" -}}
   {{- $name := . -}}
   {{- with index $profiles $name -}}
+    {{- if eq . "https://youtube.com/username" -}}{{- continue -}}{{- end -}}
     {{- $url := . -}}
     {{- if eq $name "email" -}}{{- $url = printf "mailto:%s" (strings.TrimPrefix "mailto:" .) -}}{{- end -}}
     {{- $links = $links | append (dict "name" $name "url" $url) -}}

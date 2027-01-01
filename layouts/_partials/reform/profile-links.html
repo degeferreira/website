@@ -8,6 +8,7 @@
   {{ range $names }}
     {{ $name := . }}
     {{ with index $profiles $name }}
+      {{ if eq . "https://youtube.com/username" }}{{ continue }}{{ end }}
       {{ $url := . }}
       {{ if eq $name "email" }}{{ $url = printf "mailto:%s" (strings.TrimPrefix "mailto:" .) }}{{ end }}
       {{ $label := i18n (printf "reform_%s" $name) | default ($name | title) }}

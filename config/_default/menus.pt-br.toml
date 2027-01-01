@@ -14,9 +14,9 @@
   pageRef = "microposts"
 
 [[main]]
-  name = "Leituras"
+  name = "Agora"
   weight = 40
-  pageRef = "books"
+  pageRef = "now"
 
 [[main]]
   name = "Pesquisa"
@@ -32,6 +32,16 @@
   name = "Na mídia"
   weight = 65
   pageRef = "media"
+
+[[main]]
+  name = "Blogs recomendados"
+  weight = 66
+  pageRef = "blogroll"
+
+[[main]]
+  name = "O que uso e sobre o site"
+  weight = 67
+  pageRef = "colophon"
 
 [[main]]
   name = "Tags"

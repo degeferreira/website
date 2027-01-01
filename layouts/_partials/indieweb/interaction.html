@@ -1,0 +1,24 @@
+{{- $pt := eq .Language.Lang "pt-br" -}}
+{{- $kind := .Params.interaction -}}
+{{- $types := dict "reply" "u-in-reply-to" "like" "u-like-of" "repost" "u-repost-of" "bookmark" "u-bookmark-of" "rsvp" "u-in-reply-to" "read" "u-read-of" "watch" "u-watch-of" "listen" "u-listen-of" -}}
+{{- $labels := cond $pt (dict "reply" "Resposta a" "like" "Curti" "repost" "Compartilhei" "bookmark" "Salvei" "rsvp" "Presença em" "read" "Li" "watch" "Assisti a" "listen" "Ouvi" "event" "Evento" "checkin" "Visita") (dict "reply" "Reply to" "like" "Liked" "repost" "Shared" "bookmark" "Saved" "rsvp" "Attending" "read" "Read" "watch" "Watched" "listen" "Listened to" "event" "Event" "checkin" "Visit") -}}
+{{ if $kind }}
+  <p class="indieweb-interaction">
+    {{ index $labels $kind }}
+    {{ with .Params.interaction_url }}<a class="{{ index $types $kind }}" href="{{ . }}">{{ . }}</a>{{ end }}
+    {{ if eq $kind "rsvp" }}
+      {{ $answers := cond $pt (dict "yes" "Vou" "no" "Não vou" "maybe" "Talvez" "interested" "Tenho interesse") (dict "yes" "Going" "no" "Not going" "maybe" "Maybe" "interested" "Interested") }}
+      <data class="p-rsvp" value="{{ .Params.rsvp }}">{{ index $answers .Params.rsvp }}</data>
+    {{ end }}
+    {{ if eq $kind "event" }}
+      {{ with .Params.event_start }}<time class="dt-start" datetime="{{ . }}">{{ time.Format ":date_medium" . }} {{ time.Format ":time_short" . }}</time>{{ end }}
+      {{ with .Params.event_end }} – <time class="dt-end" datetime="{{ . }}">{{ time.Format ":date_medium" . }} {{ time.Format ":time_short" . }}</time>{{ end }}
+    {{ end }}
+  </p>
+{{ end }}
+{{ with .Params.place }}
+  <p class="p-location{{ if eq $kind "checkin" }} p-checkin{{ end }} h-card">
+    <span class="p-name">{{ . }}</span>
+    {{ if $.Params.publish_location }}{{ with $.Params.exact_location }}<span class="p-street-address">{{ . }}</span>{{ end }}{{ end }}
+  </p>
+{{ end }}

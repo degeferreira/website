@@ -23,18 +23,37 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Open private moderation queue
+        uses: actions/checkout@v4
+        with:
+          repository: degeferreira/website-moderation
+          ssh-key: ${{ secrets.MODERATION_DEPLOY_KEY }}
+          path: .moderation
+          ref: main
+
       - name: Collect public replies
         env:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
           MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
-        run: python3 scripts/social_collect_comments.py
+        run: python3 scripts/social_collect_comments.py --queue .moderation/queue.json
+
+      - name: Save private queue
+        working-directory: .moderation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update moderation queue"
+            git push origin main
+          fi
 
       - name: Save and deploy updated replies
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/social/syndication.json
+          git add data/social/syndication.json data/social/approved.json
           if git diff --cached --quiet; then
             echo "No new reply changes."
             exit 0

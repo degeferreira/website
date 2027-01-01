@@ -53,7 +53,13 @@
     {
       label: 'Sobre',
       languages: [
+        ['Agora', '/collections/pages_pt/entries/now_pt'],
+        ['O que uso e sobre o site', '/collections/pages_pt/entries/colophon_pt'],
+        ['Blogs recomendados', '/collections/pages_pt/entries/blogroll_pt'],
         ['Português', '/collections/pages_pt/entries/about_pt'],
+        ['Now', '/collections/pages_en/entries/now_en'],
+        ['What I use and about this site', '/collections/pages_en/entries/colophon_en'],
+        ['Blogroll', '/collections/pages_en/entries/blogroll_en'],
         ['English', '/collections/pages_en/entries/about_en'],
       ],
     },
@@ -132,6 +138,11 @@
     const sharedLinks = document.createElement('div');
     sharedLinks.className = 'site-cms-nav__shared';
     for (const item of sharedSections) sharedLinks.append(makeLink(item, currentRoute));
+    const moderation = document.createElement('a');
+    moderation.className = 'site-cms-nav__link';
+    moderation.href = '/admin/moderation.html';
+    moderation.textContent = 'Moderação';
+    sharedLinks.append(moderation);
     nav.append(sharedLinks);
     return nav;
   };

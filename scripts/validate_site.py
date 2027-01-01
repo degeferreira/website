@@ -374,6 +374,14 @@ def main() -> None:
                 if required not in classes:
                     fail(f"federated post missing {required}: {post.path}")
 
+    for prefix in ("", "pt-br/"):
+        for name in ("now", "colophon", "blogroll"):
+            page = site_dir / prefix / name / "index.html"
+            if not page.exists():
+                fail(f"Missing menu page: {page}")
+        home = site_dir / prefix / "index.html"
+        if not {"h-card", "h-feed", "h-entry", "u-url"}.issubset(parse_classes(home)):
+            fail(f"Missing home microformats: {home}")
     print("Site validation passed.")
 
 

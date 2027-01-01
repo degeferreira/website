@@ -9,8 +9,6 @@
 
   const pt = root.dataset.lang === "pt-br";
   const groups = {
-    replies: { title: pt ? "Respostas" : "Replies", items: [] },
-    mentions: { title: pt ? "Menções" : "Mentions", items: [] },
     likes: { title: pt ? "Curtidas" : "Likes", items: [] },
     reposts: { title: pt ? "Republicações" : "Reposts", items: [] },
   };
@@ -18,9 +16,7 @@
   function groupFor(item) {
     const property = item["wm-property"];
     if (property === "like-of") return groups.likes;
-    if (property === "repost-of") return groups.reposts;
-    if (property === "in-reply-to") return groups.replies;
-    return groups.mentions;
+    return groups.reposts;
   }
 
   function text(value, fallback) {
@@ -57,24 +53,19 @@
       appendText(article, "time", "webmentions__date", published);
     }
 
-    const content = item.content && text(item.content.text, "");
-    if (content) {
-      appendText(article, "p", "webmentions__content", content);
-    }
-
     return article;
   }
 
   function render(items) {
     items.forEach((item) => {
-      if (item && item["wm-target"] === target) {
+      if (item && item["wm-target"] === target && ["like-of", "repost-of"].includes(item["wm-property"])) {
         groupFor(item).items.push(item);
       }
     });
 
     const total = Object.values(groups).reduce((count, group) => count + group.items.length, 0);
     if (!total) {
-      status.textContent = pt ? "Ainda não há Webmentions." : "No Webmentions yet.";
+      status.textContent = pt ? "Ainda não há curtidas ou republicações." : "No likes or reposts yet.";
       return;
     }
 

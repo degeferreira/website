@@ -158,6 +158,8 @@ def toml_value(value: Any) -> str:
         return str(value)
     if isinstance(value, dt.datetime):
         return value.isoformat()
+    if isinstance(value, dict):
+        return "{ " + ", ".join(f"{toml_quote(key)} = {toml_value(val)}" for key, val in value.items()) + " }"
     if isinstance(value, list):
         return "[" + ", ".join(toml_value(item) for item in value) + "]"
     if value is None:

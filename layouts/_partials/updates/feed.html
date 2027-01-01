@@ -10,6 +10,7 @@
 {{- $label := cond $pt "Atualizações por ano" "Updates by year" -}}
 {{- if $writings }}{{ $label = cond $pt "Escritos por ano" "Writings by year" }}{{ end -}}
 <div class="updates-feed h-feed{{ if $writings }} writings-feed{{ end }}">
+  <a hidden class="u-url p-name" href="{{ .Permalink }}">{{ .Title | default .Site.Title }}</a>
   {{ range $years }}
     {{ $year := .Key }}
     <section class="updates-year" id="ano-{{ $year }}">

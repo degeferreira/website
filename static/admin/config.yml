@@ -111,6 +111,16 @@ collections:
       - { label: Syndicate to Threads, name: syndicate_threads, widget: boolean, default: true }
       - { label: Syndicate to LinkedIn, name: syndicate_linkedin, widget: boolean, default: false }
       - { label: Federate with Bridgy Fed, name: federate, widget: boolean, default: true }
+      - { label: Interaction type, name: interaction, widget: select, required: false, options: [{ label: Reply, value: reply }, { label: Like, value: like }, { label: Repost, value: repost }, { label: Bookmark, value: bookmark }, { label: Event, value: event }, { label: RSVP, value: rsvp }, { label: Reading, value: read }, { label: Video, value: watch }, { label: Audio, value: listen }, { label: Check-in, value: checkin }] }
+      - { label: Interaction URL, name: interaction_url, widget: string, required: false }
+      - { label: Notify the linked site, name: notify_target, widget: boolean, required: false, default: false }
+      - { label: Other URLs to notify, name: webmention_targets, widget: list, required: false }
+      - { label: Event start, name: event_start, widget: datetime, required: false }
+      - { label: Event end, name: event_end, widget: datetime, required: false }
+      - { label: Attendance, name: rsvp, widget: select, required: false, options: ["yes", "no", "maybe", "interested"] }
+      - { label: Place name, name: place, widget: string, required: false }
+      - { label: Address or coordinates, name: exact_location, widget: string, required: false }
+      - { label: I confirm publishing the exact location, name: publish_location, widget: boolean, required: false, default: false }
       - { label: Body, name: body, widget: markdown }
 
   - name: microposts_pt
@@ -135,6 +145,16 @@ collections:
       - { label: Publicar no Threads, name: syndicate_threads, widget: boolean, default: true }
       - { label: Publicar no LinkedIn, name: syndicate_linkedin, widget: boolean, default: false }
       - { label: Federar com Bridgy Fed, name: federate, widget: boolean, default: true }
+      - { label: Tipo de interação, name: interaction, widget: select, required: false, options: [{ label: Resposta, value: reply }, { label: Curtida, value: like }, { label: Republicação, value: repost }, { label: Favorito, value: bookmark }, { label: Evento, value: event }, { label: Confirmação de presença, value: rsvp }, { label: Leitura, value: read }, { label: Filme ou vídeo, value: watch }, { label: Áudio, value: listen }, { label: Visita, value: checkin }] }
+      - { label: Link da interação, name: interaction_url, widget: string, required: false }
+      - { label: Enviar Webmention para o link da interação, name: notify_target, widget: boolean, required: false, default: false }
+      - { label: Outros links para avisar, name: webmention_targets, widget: list, required: false }
+      - { label: Início do evento, name: event_start, widget: datetime, required: false }
+      - { label: Fim do evento, name: event_end, widget: datetime, required: false }
+      - { label: Presença, name: rsvp, widget: select, required: false, options: ["yes", "no", "maybe", "interested"] }
+      - { label: Nome do lugar, name: place, widget: string, required: false }
+      - { label: Endereço ou coordenadas, name: exact_location, widget: string, required: false }
+      - { label: Confirmo a divulgação da localização exata, name: publish_location, widget: boolean, required: false, default: false }
       - { label: Corpo, name: body, widget: markdown }
 
   - name: blog_en
@@ -171,6 +191,16 @@ collections:
       - { label: Featured image, name: image, widget: image, required: false }
       - { label: Show image in photo grid, name: show_image_in_photos, widget: boolean, default: false }
       - { label: Photo caption, name: photo_caption, widget: string, required: false }
+      - { label: Interaction type, name: interaction, widget: select, required: false, options: [{ label: Reply, value: reply }, { label: Like, value: like }, { label: Repost, value: repost }, { label: Bookmark, value: bookmark }, { label: Event, value: event }, { label: RSVP, value: rsvp }, { label: Reading, value: read }, { label: Video, value: watch }, { label: Audio, value: listen }, { label: Check-in, value: checkin }] }
+      - { label: Interaction URL, name: interaction_url, widget: string, required: false }
+      - { label: Notify the linked site, name: notify_target, widget: boolean, required: false, default: false }
+      - { label: Other URLs to notify, name: webmention_targets, widget: list, required: false }
+      - { label: Event start, name: event_start, widget: datetime, required: false }
+      - { label: Event end, name: event_end, widget: datetime, required: false }
+      - { label: Attendance, name: rsvp, widget: select, required: false, options: ["yes", "no", "maybe", "interested"] }
+      - { label: Place name, name: place, widget: string, required: false }
+      - { label: Address or coordinates, name: exact_location, widget: string, required: false }
+      - { label: I confirm publishing the exact location, name: publish_location, widget: boolean, required: false, default: false }
       - { label: Body, name: body, widget: markdown }
 
   - name: blog_pt
@@ -204,6 +234,16 @@ collections:
       - { label: Imagem destacada, name: image, widget: image, required: false }
       - { label: Mostrar imagem na grade de fotos, name: show_image_in_photos, widget: boolean, default: false }
       - { label: Legenda da foto, name: photo_caption, widget: string, required: false }
+      - { label: Tipo de interação, name: interaction, widget: select, required: false, options: [{ label: Resposta, value: reply }, { label: Curtida, value: like }, { label: Republicação, value: repost }, { label: Favorito, value: bookmark }, { label: Evento, value: event }, { label: Confirmação de presença, value: rsvp }, { label: Leitura, value: read }, { label: Filme ou vídeo, value: watch }, { label: Áudio, value: listen }, { label: Visita, value: checkin }] }
+      - { label: Link da interação, name: interaction_url, widget: string, required: false }
+      - { label: Enviar Webmention para o link da interação, name: notify_target, widget: boolean, required: false, default: false }
+      - { label: Outros links para avisar, name: webmention_targets, widget: list, required: false }
+      - { label: Início do evento, name: event_start, widget: datetime, required: false }
+      - { label: Fim do evento, name: event_end, widget: datetime, required: false }
+      - { label: Presença, name: rsvp, widget: select, required: false, options: ["yes", "no", "maybe", "interested"] }
+      - { label: Nome do lugar, name: place, widget: string, required: false }
+      - { label: Endereço ou coordenadas, name: exact_location, widget: string, required: false }
+      - { label: Confirmo a divulgação da localização exata, name: publish_location, widget: boolean, required: false, default: false }
       - { label: Corpo, name: body, widget: markdown }
 
   - name: books
@@ -271,6 +311,9 @@ collections:
       - { label: Caption, name: caption, widget: string, required: false }
       - { label: Tags, name: tags, widget: list, required: false, allow_add: true, field: { label: Tag, name: tag, widget: string } }
       - { label: Show in updates, name: show_in_updates, widget: boolean, default: true }
+      - { label: Place name, name: place, widget: string, required: false }
+      - { label: Address or coordinates, name: exact_location, widget: string, required: false }
+      - { label: I confirm publishing the exact location, name: publish_location, widget: boolean, required: false, default: false }
       - { label: Body, name: body, widget: markdown, required: false }
 
   - name: photos_pt
@@ -292,6 +335,9 @@ collections:
       - { label: Legenda, name: caption, widget: string, required: false }
       - { label: Tags, name: tags, widget: list, required: false, allow_add: true, field: { label: Tag, name: tag, widget: string } }
       - { label: Mostrar no feed geral, name: show_in_updates, widget: boolean, default: true }
+      - { label: Nome do lugar, name: place, widget: string, required: false }
+      - { label: Endereço ou coordenadas, name: exact_location, widget: string, required: false }
+      - { label: Confirmo a divulgação da localização exata, name: publish_location, widget: boolean, required: false, default: false }
       - { label: Corpo, name: body, widget: markdown, required: false }
 
   - name: media_en
@@ -424,6 +470,38 @@ collections:
     editor:
       preview: false
     files:
+      - name: now_en
+        label: Now
+        file: content/en/now.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { name: layout, widget: hidden, default: now }
+          - { label: Body, name: body, widget: markdown, required: false }
+      - name: colophon_en
+        label: What I use and about this site
+        file: content/en/colophon.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { name: layout, widget: hidden, default: colophon }
+          - { label: Body, name: body, widget: markdown, required: false }
+      - name: blogroll_en
+        label: Blogroll
+        file: content/en/blogroll.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { name: layout, widget: hidden, default: blogroll }
+          - { label: Body, name: body, widget: markdown, required: false }
+          - label: Sites
+            name: sites
+            widget: list
+            required: false
+            fields:
+              - { label: Nome, name: name, widget: string }
+              - { label: URL, name: url, widget: string }
+              - { label: RSS, name: feed, widget: string, required: false }
       - name: about_en
         label: About
         file: content/en/about.md
@@ -461,6 +539,38 @@ collections:
     editor:
       preview: false
     files:
+      - name: now_pt
+        label: Agora
+        file: content/pt/now.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { name: layout, widget: hidden, default: now }
+          - { label: Atividades, name: body, widget: markdown, required: false }
+      - name: colophon_pt
+        label: O que uso e sobre o site
+        file: content/pt/colophon.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { name: layout, widget: hidden, default: colophon }
+          - { label: Texto, name: body, widget: markdown, required: false }
+      - name: blogroll_pt
+        label: Blogs recomendados
+        file: content/pt/blogroll.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { name: layout, widget: hidden, default: blogroll }
+          - { label: Texto, name: body, widget: markdown, required: false }
+          - label: Sites
+            name: sites
+            widget: list
+            required: false
+            fields:
+              - { label: Nome, name: name, widget: string }
+              - { label: URL, name: url, widget: string }
+              - { label: RSS, name: feed, widget: string, required: false }
       - name: about_pt
         label: Sobre
         file: content/pt/about.md

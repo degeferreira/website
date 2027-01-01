@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <article class="prose dark:prose-invert">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <ul>
+      {{ range .Params.sites }}
+        <li><a href="{{ .url }}">{{ .name }}</a>{{ with .feed }} · <a href="{{ . }}">RSS</a>{{ end }}</li>
+      {{ else }}
+        <li>{{ cond (eq .Language.Lang "pt-br") "Ainda não há recomendações." "No recommendations yet." }}</li>
+      {{ end }}
+    </ul>
+  </article>
+{{ end }}

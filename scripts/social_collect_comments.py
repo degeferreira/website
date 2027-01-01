@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import hashlib
+from pathlib import Path
 import os
 import re
 import urllib.error
@@ -12,7 +14,7 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-from site_content import ROOT, clean_markdown, utc_now
+from site_content import ROOT, clean_markdown, collect_content
 from social_publish import STATE_PATH, load_state, save_state
 
 
@@ -114,36 +116,78 @@ def threads_replies(target: dict[str, str]) -> list[dict[str, str]]:
     return [{"source": "threads", "author": item.get("username") or "Threads user", "url": item.get("permalink") or "", "published": item.get("timestamp") or "", "text": item.get("text") or ""} for item in data.get("data", [])]
 
 
+def webmention_replies(target: str) -> list[dict[str, str]]:
+    replies = []
+    page = 0
+    while True:
+        query = urllib.parse.urlencode({"target": target, "per-page": 100, "page": page})
+        result = get_json(f"https://webmention.io/api/mentions.jf2?{query}")
+        for item in result.get("children", []):
+            if item.get("wm-target") != target or item.get("wm-property") in {"like-of", "repost-of"}:
+                continue
+            body = (item.get("content") or {}).get("text")
+            if body:
+                replies.append({
+                    "source": "webmention",
+                    "author": (item.get("author") or {}).get("name") or "Visitante",
+                    "text": body,
+                    "url": item.get("wm-source", ""),
+                    "published": item.get("published", ""),
+                })
+        page += 1
+        if page >= result.get("paging", {}).get("total-pages", 1):
+            return replies
+
+
+def queue_reply(queue: dict, target: str, reply: dict) -> None:
+    url = reply.get("url", "")
+    if urllib.parse.urlsplit(url).scheme not in {"https", "http"} or not reply.get("text"):
+        return
+    identity = hashlib.sha256(f"{target}\n{url}".encode()).hexdigest()
+    previous = queue.get(identity, {})
+    if previous.get("text") == reply["text"]:
+        return
+    queue[identity] = {**reply, "target": target, "status": "pending"}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--queue", type=Path, required=True)
     args = parser.parse_args()
-
-    if not STATE_PATH.exists():
-        print("No syndication state found.")
-        return
-
+    queue = json.loads(args.queue.read_text()) if args.queue.exists() else {}
     state = load_state()
-    changed = False
-    for key, record in state.items():
-        targets = record.get("targets") or {}
-        comments: list[dict[str, str]] = []
+    posts = {p.permalink for p in collect_content({"blog", "microposts", "photos"}) if not p.draft}
+    for record in state.values():
+        target = record["permalink"]
+        if target not in posts:
+            continue
         for source, collect in (
             ("mastodon", mastodon_replies),
             ("bluesky", bluesky_replies),
             ("threads", threads_replies),
         ):
-            if target := targets.get(source):
-                previous = [item for item in record.get("comments", []) if item.get("source") == source]
-                comments.extend(safe_collect(f"{key} {source}", lambda: collect(target), previous))
-        comments = dedupe([item for item in comments if item.get("text") or item.get("url")])
-        if comments != record.get("comments", []):
-            print(f"Collected {len(comments)} replies for {key}")
-            record["comments"] = comments
-            record["comments_collected_at"] = utc_now()
-            changed = True
+            if external := record.get("targets", {}).get(source):
+                if external.get("action"):
+                    continue
+                for reply in safe_collect(source, lambda: collect(external), []):
+                    queue_reply(queue, target, reply)
+        record.pop("comments", None)
+        record.pop("comments_collected_at", None)
 
-    if changed and not args.dry_run:
+    for target in sorted(posts):
+        for reply in safe_collect("Webmention", lambda: webmention_replies(target), []):
+            queue_reply(queue, target, reply)
+
+    approved = {}
+    for item in queue.values():
+        if item["status"] == "approved" and item["target"] in posts:
+            approved.setdefault(item["target"], []).append({
+                field: item[field] for field in ("author", "url", "text")
+            })
+    if not args.dry_run:
+        args.queue.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n")
+        (ROOT / "data/social/approved.json").write_text(json.dumps(approved, indent=2, ensure_ascii=False) + "\n")
         save_state(state)
 
 

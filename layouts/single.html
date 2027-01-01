@@ -6,7 +6,7 @@
   {{- if and (not $feature) (eq .Section "blog") }}
     {{- $featuredImage = .Params.image | default .Params.external_image | default "" }}
   {{- end }}
-  <article class="h-entry" lang="{{ .Params.lang | default .Site.Language.LanguageCode }}">
+  <article class="h-entry{{ if eq .Params.interaction "event" }} h-event{{ end }}" lang="{{ .Params.lang | default .Site.Language.LanguageCode }}">
     <header class="max-w-prose">
       {{ if .Params.showBreadcrumbs | default (.Site.Params.article.showBreadcrumbs | default false) }}
         {{ partial "breadcrumbs.html" . }}
@@ -47,6 +47,8 @@
       {{ if and (ne .Section "blog") $feature }}
         {{ partial "media/article-cover.html" (dict "page" . "feature" $feature) }}
       {{ end }}
+      {{ partial "indieweb/interaction.html" . }}
+      <span hidden class="p-author h-card"><a class="u-url p-name" href="{{ site.Home.Permalink }}">{{ site.Language.Params.Author.name }}</a></span>
     </header>
     <section class="prose mt-0 flex max-w-full flex-col dark:prose-invert lg:flex-row">
       {{ if and (.Params.showTableOfContents | default (.Site.Params.article.showTableOfContents | default false)) (in .TableOfContents "<ul") }}

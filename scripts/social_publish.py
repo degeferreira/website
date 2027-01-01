@@ -93,6 +93,19 @@ def link_facets(text: str) -> list[dict[str, Any]]:
 
 def compose_message(item: Any) -> str:
     text = clean_markdown(item.body)
+    if item.front_matter.get("interaction"):
+        target = item.front_matter.get("interaction_url") or item.permalink
+        if not text:
+            labels = {
+                "like": ("Curti", "Liked"), "repost": ("Compartilhei", "Shared"),
+                "bookmark": ("Salvei", "Saved"), "read": ("Li", "Read"),
+                "listen": ("Ouvi", "Listened to"), "watch": ("Assisti a", "Watched"),
+                "rsvp": ("Presença", "RSVP"), "event": ("Evento", "Event"),
+                "checkin": ("Visita", "Visit"), "reply": ("Resposta", "Reply"),
+            }
+            text = labels[item.front_matter["interaction"]][0 if item.lang.lower().startswith("pt") else 1]
+            text = " ".join(filter(None, (text, item.front_matter.get("place"), item.front_matter.get("rsvp"))))
+        return "\n\n".join(filter(None, (text, target)))
     if item.post_kind == "micropost":
         if len(text) > MAX_MICROPOST_CHARS:
             raise ValueError(f"{item.key} is a micropost with {len(text)} characters; maximum is {MAX_MICROPOST_CHARS}")
@@ -157,6 +170,56 @@ def post_bluesky(text: str, identity: str = "", reply: dict | None = None) -> di
     )
     rkey = data["uri"].rsplit("/", 1)[-1]
     return {"url": f"https://bsky.app/profile/{handle}/post/{rkey}", "uri": data["uri"], "cid": data.get("cid", "")}
+
+
+def native_interaction(service: str, item: Any) -> dict[str, str] | None:
+    """Use a native action only when the target belongs to the selected network."""
+    kind = item.front_matter.get("interaction")
+    url = item.front_matter.get("interaction_url", "")
+    parsed = urllib.parse.urlsplit(url)
+    if not url or parsed.scheme != "https" or kind not in {"reply", "like", "repost"}:
+        return None
+    if service == "mastodon":
+        instance = env_value("MASTODON_INSTANCE").rstrip("/")
+        match = re.fullmatch(r"/@[^/]+/(\d+)/?", parsed.path)
+        if not match or parsed.netloc != urllib.parse.urlsplit(instance).netloc:
+            return None
+        post_id = match.group(1)
+        if kind == "reply":
+            return post_mastodon(clean_markdown(item.body), item.lang, item.key, post_id)
+        action = "favourite" if kind == "like" else "reblog"
+        result, _ = request_form(
+            f"{instance}/api/v1/statuses/{post_id}/{action}", {},
+            {"Authorization": f"Bearer {env_value('MASTODON_ACCESS_TOKEN')}"},
+        )
+        return {"url": url, "id": str(result["id"]), "action": kind}
+    if service != "bluesky" or parsed.netloc != "bsky.app":
+        return None
+    match = re.fullmatch(r"/profile/([^/]+)/post/([a-zA-Z0-9_-]+)/?", parsed.path)
+    if not match:
+        return None
+    actor, key = match.groups()
+    query = urllib.parse.urlencode({"uri": f"at://{actor}/app.bsky.feed.post/{key}", "depth": 0})
+    with urllib.request.urlopen(f"https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?{query}", timeout=20) as response:
+        post = json.load(response)["thread"]["post"]
+    subject = {key: post[key] for key in ("uri", "cid")}
+    if kind == "reply":
+        root = post["record"].get("reply", {}).get("root", subject)
+        return post_bluesky(clean_markdown(item.body), item.key, {"root": root, "parent": subject})
+    pds = env_value("BLUESKY_PDS", "https://bsky.social").rstrip("/")
+    session, _ = request_json(f"{pds}/xrpc/com.atproto.server.createSession", {
+        "identifier": env_value("BLUESKY_HANDLE").removeprefix("@"),
+        "password": env_value("BLUESKY_APP_PASSWORD"),
+    })
+    collection = f"app.bsky.feed.{kind}"
+    payload = {
+        "repo": session["did"], "collection": collection, "rkey": bluesky_record_key(item.key),
+        "record": {"$type": collection, "subject": subject, "createdAt": utc_now()},
+    }
+    result, _ = request_json(f"{pds}/xrpc/com.atproto.repo.createRecord", payload, {
+        "Authorization": f"Bearer {session['accessJwt']}",
+    })
+    return {"url": url, "uri": result["uri"], "action": kind}
 
 
 def post_mastodon(text: str, lang: str, identity: str = "", parent: str = "") -> dict[str, str]:
@@ -288,6 +351,8 @@ def main() -> None:
         if item.front_matter.get("thread_id"):
             threads.setdefault((item.lang, item.front_matter["thread_id"]), []).append(item)
     for item in items:
+        if item.front_matter.get("auto_translated") and (item.front_matter.get("interaction") or item.front_matter.get("webmention_targets")):
+            continue
         if item.draft:
             print(f"Skipping {item.key}: draft is true")
             continue
@@ -337,7 +402,10 @@ def main() -> None:
                         required = ("uri", "cid") if service == "bluesky" else ("id",)
                         if not all(parent_target.get(key) and root_target.get(key) for key in required):
                             raise ValueError("Thread parent not published; refusing standalone reply")
-                if service == "threads":
+                native = native_interaction(service, item)
+                if native:
+                    result = native
+                elif service == "threads":
                     target = record["targets"].setdefault("threads", {})
                     result = post_threads(message, item.permalink, target, lambda: save_state(state), parent_target.get("id", ""))
                 elif service == "mastodon":

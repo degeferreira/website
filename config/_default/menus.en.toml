@@ -14,9 +14,9 @@
   pageRef = "microposts"
 
 [[main]]
-  name = "Readings"
+  name = "Now"
   weight = 40
-  pageRef = "books"
+  pageRef = "now"
 
 [[main]]
   name = "Research"
@@ -32,6 +32,16 @@
   name = "In the Media"
   weight = 65
   pageRef = "media"
+
+[[main]]
+  name = "Blogroll"
+  weight = 66
+  pageRef = "blogroll"
+
+[[main]]
+  name = "What I use and about this site"
+  weight = 67
+  pageRef = "colophon"
 
 [[main]]
   name = "Tags"

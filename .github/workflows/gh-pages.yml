@@ -29,6 +29,12 @@ jobs:
       - name: Fetch media previews
         run: python3 scripts/fetch_media_previews.py
 
+      - name: Remove embedded photo coordinates from public files
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libimage-exiftool-perl
+          exiftool -overwrite_original -r -GPS:all= -XMP:all= -ext jpg -ext jpeg -ext png -ext webp -ext heic static/uploads content
+
       - name: Build
         run: hugo --minify --printPathWarnings --destination public --cleanDestinationDir
 

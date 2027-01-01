@@ -6,9 +6,8 @@
   {{- end -}}
 {{- end -}}
 {{- $targets := $record.targets | default dict -}}
-{{- $comments := $record.comments | default slice -}}
 {{- $pt := eq .Language.Lang "pt-br" -}}
-{{- if or $comments $targets.bluesky.url $targets.mastodon.url $targets.threads.url -}}
+{{- if or $targets.bluesky.url $targets.mastodon.url $targets.threads.url -}}
 <section class="social-conversations max-w-prose pt-8 print:hidden">
   <hr class="border-dotted border-neutral-300 dark:border-neutral-600" />
   <h2 class="mt-6 text-2xl font-bold text-neutral-800 dark:text-neutral-200">{{ cond $pt "Conversas nas redes" "Social conversations" }}</h2>
@@ -25,25 +24,8 @@
       {{ end }}
     </div>
   {{ end }}
-  {{ if $comments }}
-    <div class="social-conversations__items">
-      {{ range $comments }}
-        <article class="social-conversations__item">
-          <a class="social-conversations__author" href="{{ .url }}" rel="nofollow ugc noopener noreferrer" target="_blank">{{ .author | default (cond $pt "Visitante" "Visitor") }}</a>
-          <small>· {{ index (dict "mastodon" "Mastodon" "bluesky" "Bluesky" "threads" "Threads") .source | default .source }}</small>
-          {{ with .published }}
-            <time class="social-conversations__date" datetime="{{ . }}">{{ . }}</time>
-          {{ end }}
-          {{ with .text }}
-            <p class="social-conversations__content">{{ . }}</p>
-          {{ end }}
-        </article>
-      {{ end }}
-    </div>
-  {{ else }}
     <p class="social-conversations__status text-sm text-neutral-500 dark:text-neutral-400">
-      {{ if eq $page.Language.Lang "pt-br" }}Respostas públicas do Mastodon, Bluesky e Threads aparecerão aqui depois da próxima coleta automática.{{ else }}Public replies from Mastodon, Bluesky and Threads will appear here after the next collection.{{ end }}
+      {{ if eq $page.Language.Lang "pt-br" }}As respostas aparecem aqui após aprovação.{{ else }}Replies appear here after approval.{{ end }}
     </p>
-  {{ end }}
 </section>
 {{- end -}}

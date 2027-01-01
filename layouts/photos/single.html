@@ -1,9 +1,11 @@
 {{ define "main" }}
-  <article class="h-entry max-w-prose">
+  <article class="h-entry{{ if eq .Params.interaction "event" }} h-event{{ end }} max-w-prose">
     <header>
       <h1 class="p-name mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
       <a class="u-url sr-only" href="{{ .Permalink }}">{{ .Permalink }}</a>
       <time class="dt-published text-sm text-neutral-500 dark:text-neutral-400" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format ":date_medium" }}</time>
+      {{ partial "indieweb/interaction.html" . }}
+      <span hidden class="p-author h-card"><a class="u-url p-name" href="{{ site.Home.Permalink }}">{{ site.Language.Params.Author.name }}</a></span>
     </header>
     {{ with .Params.image }}
       {{ $src := partial "media/image-url.html" (dict "page" $ "image" .) }}
@@ -17,5 +19,6 @@
     <div class="e-content prose dark:prose-invert">
       {{ .Content | emojify }}
     </div>
+    {{ partial "webmentions.html" . }}
   </article>
 {{ end }}

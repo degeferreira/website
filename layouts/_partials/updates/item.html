@@ -16,7 +16,8 @@
     {{ $displayTitle = printf "%s: %s" . $title }}
   {{ end }}
 {{ end }}
-<article class="h-entry updates-feed__item updates-feed__item--{{ .Section }}{{ if $isMicro }} updates-feed__item--compact-note{{ end }}">
+<article class="h-entry{{ if eq .Params.interaction "event" }} h-event{{ end }} updates-feed__item updates-feed__item--{{ .Section }}{{ if $isMicro }} updates-feed__item--compact-note{{ end }}">
+  {{ partial "indieweb/interaction.html" . }}
   <div class="updates-feed__row">
     {{ if not $isMicro }}
       <h4 class="p-name"><a href="{{ $link }}">{{ $displayTitle }}</a></h4>

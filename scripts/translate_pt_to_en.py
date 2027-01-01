@@ -82,7 +82,7 @@ def openai_translate(title: str, description: str, body: str, micropost: bool = 
 
 
 def target_path_for(item: Any, translated_title: str) -> Path:
-    return ROOT / "content" / "en" / item.section / f"{item.path.stem}.md"
+    return ROOT / "content" / "en" / item.path.relative_to(ROOT / "content" / "pt")
 
 
 def can_overwrite(path: Path) -> bool:
@@ -133,6 +133,15 @@ def build_front_matter(item: Any, translated: dict[str, str]) -> OrderedDict[str
     result["finished"] = fm.get("finished")
     result["rating"] = fm.get("rating")
     result["outlet"] = fm.get("outlet") or ""
+    for key in ("interaction", "interaction_url", "event_start", "event_end", "rsvp", "place", "publish_location"):
+        if key in fm:
+            result[key] = fm[key]
+    if fm.get("publish_location"):
+        result["exact_location"] = fm.get("exact_location", "")
+    if fm.get("interaction") or fm.get("webmention_targets"):
+        result["federate"] = False
+        for service in ("bluesky", "mastodon", "threads", "linkedin"):
+            result[f"syndicate_{service}"] = False
     result["external_url"] = fm.get("external_url") or ""
     return result
 
@@ -158,9 +167,10 @@ def main() -> None:
         return
 
     changed = False
-    for item in collect_content({"blog", "microposts", "books", "photos", "media"}):
+    for item in collect_content({"blog", "microposts", "books", "photos", "media", "now", "blogroll", "colophon"}):
         target = target_path_for(item, item.title)
-        is_blog = item.section == "blog" and item.lang.lower().startswith("pt")
+        is_page = item.section in {"now", "colophon", "blogroll"}
+        is_blog = (item.section == "blog" or is_page or item.front_matter.get("interaction") or item.front_matter.get("webmention_targets")) and item.lang.lower().startswith("pt")
         existing, existing_body = {}, ""
         if is_blog and target.exists():
             existing, existing_body, _ = split_front_matter(target)
@@ -193,11 +203,13 @@ def main() -> None:
             print(f"Skipping {item.key}: tag poesia is not auto-translated")
             continue
         target = target_path_for(item, item.title)
-        if item.post_kind == "micropost" and target.exists() and item.front_matter.get("silverbullet_id"):
+        if item.post_kind == "micropost" and not is_blog and target.exists() and item.front_matter.get("silverbullet_id"):
             existing, _, _ = split_front_matter(target)
             if existing.get("auto_translated") and existing.get("silverbullet_id") == item.front_matter["silverbullet_id"]:
                 continue  # Published microposts are immutable; avoid translating again.
         translated = openai_translate(item.title, str(item.front_matter.get("description") or ""), item.body, item.post_kind == "micropost")
+        if item.front_matter.get("interaction") and not item.body.strip():
+            translated["body"] = ""
         if item.post_kind == "micropost":
             for attempt in range(2):
                 if len(clean_markdown(translated["body"])) <= 300:
@@ -216,7 +228,12 @@ def main() -> None:
         print(f"Writing translation for {item.key} -> {target.relative_to(ROOT)}")
         if not args.dry_run:
             copy_media_assets(item, target)
-            front = build_front_matter(item, translated)
+            if is_page:
+                front = OrderedDict(title=translated["title"], layout=item.section, auto_translated=True)
+                if item.section == "blogroll":
+                    front["sites"] = item.front_matter.get("sites", [])
+            else:
+                front = build_front_matter(item, translated)
             if is_blog:
                 front["translation_source_hash"] = source_hash(item)
                 front["auto_generated_hash"] = generated_hash(front, translated["body"])

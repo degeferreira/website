@@ -127,20 +127,15 @@ O site inclui marcação Microformats2 com `h-card`, `h-feed` e `h-entry`. O `<h
 - `https://webmention.io/degeferreira.me/webmention`
 - `https://webmention.io/degeferreira.me/xmlrpc`
 
-Para ativar Webmentions, cadastre `degeferreira.me` no Webmention.io usando um dos links `rel="me"` do site. A exibição no frontend consulta apenas dados públicos e não usa segredos.
+O editor permite marcar o link da interação com `notify_target` e outros destinos com `webmention_targets`. O fluxo `webmentions.yml` verifica o HTML publicado, descobre o endpoint e registra os envios em `data/social/webmentions.json`. O histórico inicial evita republicar conteúdo antigo. Para o Bridgy Fed, a opção `federate` inclui o link de destino e habilita os avisos de publicação, alteração e remoção. O cadastro no Webmention.io e a conexão do domínio no Bridgy Fed são necessários para a entrega.
 
-Para federar com Bridgy Fed:
+Em **Notas** e **Escritos**, selecione a interação, o link e os destinos. Para eventos, preencha início e fim. Para respostas a convites, escolha a presença. Informe o nome do lugar para visitas e fotos. A localização exata só aparece quando `publish_location` está ativo. O fluxo de publicação remove coordenadas embutidas nos arquivos de imagem. Como o repositório do site é público, evite enviar arquivos originais com dados privados.
 
-1. Cadastre `https://degeferreira.me/` em `https://fed.brid.gy/`.
-2. Verifique a identidade usando os links `rel="me"`.
-3. Localize a conta do site no Mastodon/Fediverso após a ativação.
-4. Conecte ou represente o site no Bluesky seguindo a documentação do Bridgy Fed.
-5. Publique um post com `federate: true`.
-6. Envie a primeira Webmention do post para `https://fed.brid.gy/`.
+As páginas **Agora**, **O que uso e sobre o site** e **Blogs recomendados** ficam em **Sobre** no editor. A página Agora mostra os livros de status `reading` e permite editar as atividades separadamente. A tradução automática inclui as três páginas. A tradução de uma interação não aciona novo envio às redes ou às páginas citadas.
 
-Apenas posts públicos com `federate: true` incluem `u-bridgy-fed`. Páginas institucionais, arquivos, categorias e rascunhos não são federados.
+### Moderação
 
-Para desativar a federação de um post, mude `federate` para `false`. Para desativar a exibição de Webmentions, remova o partial `webmentions.html` do template `single.html` ou o script em `extend-head.html`.
+A coleta diária consulta as redes e o Webmention.io. As pendências ficam em `degeferreira/website-moderation`, um repositório privado acessado pela chave `MODERATION_DEPLOY_KEY` do GitHub Actions. No editor, abra **Moderação** e informe um token do GitHub com permissão de leitura e escrita de conteúdo apenas nesse repositório. O painel mantém o token somente na memória da página. A próxima coleta publica as decisões em `data/social/approved.json`. Para antecipar a atualização, execute **Collect social replies**. Curtidas e republicações aparecem sem texto. Uma alteração no texto de uma resposta exige nova revisão.
 
 ## Publicação social direta
 
@@ -161,18 +156,18 @@ O script `scripts/social_publish.py` publica apenas posts públicos com algum `s
 
 Microposts são enviados como texto direto. Blogposts são enviados como texto + URL canônica. Se um micropost público passar de 300 caracteres, a validação falha.
 
-O workflow **Collect social replies** coleta respostas públicas de Mastodon, Bluesky e Threads diariamente às 03h17 de São Paulo e publica o site quando há mudanças. Pode também ser executado manualmente pelo GitHub Actions.
+O workflow **Collect social replies** coleta as respostas diariamente às 03h17 de São Paulo e atualiza o site quando há mudanças nas aprovações. Pode também ser executado manualmente pelo GitHub Actions.
 
 Para testar sem postar:
 
 ```bash
 python3 scripts/social_publish.py --dry-run
-python3 scripts/social_collect_comments.py --dry-run
+python3 scripts/social_collect_comments.py --dry-run --queue /tmp/website-moderation/queue.json
 ```
 
 ## Tradução automática
 
-As conversas incluem um link para responder no Threads. A coleta de respostas públicas usa a permissão `threads_read_replies`; ela precisa estar concedida no token, além de habilitada no app. Falhas da API preservam as respostas do Threads já coletadas. As respostas são atualizadas pelo workflow social e aparecem no próximo build do site.
+As conversas incluem um link para responder no Threads. A coleta de respostas públicas usa a permissão `threads_read_replies`; ela precisa estar concedida no token, além de habilitada no app. Falhas da API preservam as respostas do Threads já coletadas. As respostas aprovadas aparecem no próximo build do site.
 
 Imagens no feed têm limites de 240px de largura e 200px de altura, preservando a proporção. Arquivos locais JPEG/PNG/WebP são convertidos em miniaturas WebP de até 480x400 para telas de alta densidade. Imagens externas continuam com carregamento sob demanda, sem download externo durante o build.
 
@@ -281,7 +276,7 @@ Não faça commit ou push sem revisar o build e as mudanças locais.
 ## Limitações conhecidas
 
 - Webmention.io, Bridgy Fed e MailerLite exigem configuração manual nas respectivas contas.
-- Webmentions são carregadas no navegador; uma versão futura pode baixá-las durante o build e renderizar HTML estático.
+- Curtidas e republicações são carregadas no navegador. Os textos aprovados entram no HTML estático.
 - `/newsletter/` é a superfície canônica única da newsletter nesta etapa, sem versão separada por idioma.
 - LinkedIn pode exigir aprovação e permissões específicas do app para publicar em perfil pessoal.
 ## Moderação dos comentários

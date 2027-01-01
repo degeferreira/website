@@ -7,6 +7,9 @@ on:
       - main
     paths:
       - "content/pt/blog/**"
+      - "content/pt/now.md"
+      - "content/pt/colophon.md"
+      - "content/pt/blogroll.md"
       - "content/pt/microposts/**"
       - "content/pt/books/**"
       - "content/pt/photos/**"
@@ -87,6 +90,13 @@ jobs:
         with:
           hugo-version: "0.152.2"
           extended: true
+
+      - name: Remove embedded photo coordinates from public files
+        if: steps.translated.outputs.changed == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libimage-exiftool-perl
+          exiftool -overwrite_original -r -GPS:all= -XMP:all= -ext jpg -ext jpeg -ext png -ext webp -ext heic static/uploads content
 
       - name: Build translated site
         if: steps.translated.outputs.changed == 'true'
