@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Moderação</title>
+  <link rel="stylesheet" href="moderation.css">
+  <script defer src="moderation.js"></script>
+</head>
+<body>
+  <main>
+    <a href="/admin/">Voltar ao editor</a>
+    <h1>Moderação</h1>
+    <form>
+      <label for="token">Token do GitHub com acesso de leitura e escrita ao conteúdo de website-moderation</label>
+      <input id="token" type="password" autocomplete="off" required>
+      <button>Buscar pendências</button>
+    </form>
+    <p role="status"></p>
+    <section aria-label="Respostas pendentes"></section>
+  </main>
+</body>
+</html>
